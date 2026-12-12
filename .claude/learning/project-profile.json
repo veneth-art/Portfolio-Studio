@@ -41,5 +41,5 @@
   "detectedAt": "2026-12-12T03:52:21.569Z",
   "appliedAt": "2026-12-12T03:56:47.889Z",
   "userPlan": "accept-detected",
-  "rationale": "Git analysis: 36 tracked files, 3 branches (3 local, 1 remote), 91 commits (0 last 30d), 0 authors (30d), none activity, ~57 KB git objects, 35d old. Remote git (https://github.com/veneth-art/Portfolio-Studio.git): 1 remote branch, 0 remote authors (30d), via cache. Solo, low-intensity product — branch profiles with token-saving focus."
+  "rationale": "Git analysis: 155 tracked files, 3 branches (3 local, 1 remote), 92 commits (1 last 30d), 1 author (30d), low activity, ~58 KB git objects. Remote git (https://github.com/veneth-art/Portfolio-Studio.git): 1 remote branch, 0 remote authors (30d), via cache. Solo, low-intensity product — branch profiles with token-saving focus."
 }

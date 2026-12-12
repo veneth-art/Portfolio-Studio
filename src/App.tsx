@@ -425,19 +425,38 @@ function Cursor() {
 function ProjectThumb({ p }: { p: Project }) {
   const [loaded, setLoaded] = useState(false);
   const [err, setErr] = useState(false);
-  if (!p.thumb || err) {
+  const [key, setKey] = useState(0);
+
+  const retry = () => {
+    setErr(false);
+    setLoaded(false);
+    setKey(k => k + 1);
+  };
+
+  if (!p.thumb) {
     return (
-      <div className="thumb-placeholder" style={{ background: "var(--thumb-placeholder-bg)" }}>
+      <div className="thumb-placeholder" style={{ background: "var(--thumb-placeholder-bg)" }} onClick={retry}>
         <div className="tp-bignum" style={{ color: p.accent + "20" }}>{p.num}</div>
         <div className="tp-tag" style={{ color: p.accent }}>{p.tag}</div>
         <div className="tp-lines">{[...Array(7)].map((_, i) => <div key={i} className="tp-line" />)}</div>
       </div>
     );
   }
+
+  if (err) {
+    return (
+      <div className="thumb-placeholder" style={{ background: "var(--thumb-placeholder-bg)" }} onClick={retry} role="button" tabIndex={0} aria-label="Retry image">
+        <div className="tp-bignum" style={{ color: p.accent + "20" }}>{p.num}</div>
+        <div className="tp-tag" style={{ color: p.accent }}>{p.tag}</div>
+        <div className="tp-lines">{[...Array(7)].map((_, i) => <div key={i} className="tp-line" />)}</div>
+      </div>
+    );
+  }
+
   return (
     <div className="thumb-wrap">
       {!loaded && <div className="thumb-skel"><div className="thumb-spinner" style={{ borderTopColor: p.accent }} /></div>}
-      <img src={p.thumb} alt={`Thumbnail for ${p.title}`} className="thumb-img" loading="lazy" width="420" height="340"
+      <img key={key} src={p.thumb} alt={`Thumbnail for ${p.title}`} className="thumb-img" width="420" height="340"
         style={{ opacity: loaded ? 1 : 0 }} onLoad={() => setLoaded(true)} onError={() => setErr(true)} />
       <div className="thumb-overlay" />
       {p.liveUrl && <div className="thumb-live" style={{ background: p.accent }}><span className="live-pulse" />LIVE</div>}
@@ -1030,7 +1049,15 @@ export default function App() {
                         <span className="ds-fallback-num">{p.num}</span>
                       </div>
 
-                      {previewSrc && (
+                      {p.thumb ? (
+                        <img
+                          className="ds-project-preview ds-project-thumb"
+                          src={p.thumb}
+                          alt={`${p.title} website preview`}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ) : previewSrc ? (
                         <iframe
                           className="ds-project-preview"
                           src={previewSrc}
@@ -1039,7 +1066,7 @@ export default function App() {
                           tabIndex={-1}
                           sandbox="allow-scripts allow-same-origin"
                         />
-                      )}
+                      ) : null}
 
                       <div className="ds-project-overlay" aria-hidden="true" />
 

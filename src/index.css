@@ -1539,9 +1539,69 @@ select {
 }
 
 .proj-card:hover {
-  box-shadow: var(--sh2), 0 0 34px color-mix(in srgb, var(--accent) 28%, transparent);
+  box-shadow: var(--sh2), 0 0 40px color-mix(in srgb, var(--accent) 32%, transparent);
   border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
   transform: translateY(-4px);
+  animation: proj-card-glow 3s ease-in-out infinite;
+}
+
+.proj-card:hover .thumb-img {
+  transform: scale(1.05);
+}
+
+.proj-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.proj-card:hover::after {
+  opacity: 1;
+  border-color: color-mix(in srgb, var(--accent) 50%, #fff);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 40%, #fff);
+  animation: proj-ring-pulse 2.5s ease-in-out infinite;
+}
+
+.proj-card:hover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 1;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    color-mix(in srgb, var(--accent) 20%, #fff) 45%,
+    transparent 75%
+  );
+  transform: translateX(-120%);
+  animation: proj-shimmer 4s linear infinite;
+}
+
+@keyframes proj-card-glow {
+  0%, 100% {
+    box-shadow: var(--sh2), 0 0 40px color-mix(in srgb, var(--accent) 32%, transparent);
+  }
+  50% {
+    box-shadow: var(--sh2), 0 0 55px color-mix(in srgb, var(--accent) 48%, transparent);
+  }
+}
+
+@keyframes proj-ring-pulse {
+  0%, 100% { opacity: 0.85; box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 40%, #fff); transform: scale(1); }
+  50% { opacity: 1; box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 55%, #fff); transform: scale(1.01); }
+}
+
+@keyframes proj-shimmer {
+  0% { transform: translateX(-120%); }
+  40%, 100% { transform: translateX(140%); }
 }
 
 .proj-img-col {
@@ -4708,11 +4768,12 @@ body,
 .ds-project-card:hover {
   border-color: color-mix(in srgb, var(--accent) 45%, var(--border2));
   transform: translateY(-6px);
-  box-shadow: 0 0 26px color-mix(in srgb, var(--accent) 30%, transparent),
-    0 24px 64px color-mix(in srgb, var(--accent) 12%, #000);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 35%, transparent),
+    0 24px 64px color-mix(in srgb, var(--accent) 10%, #000);
+  animation: ds-card-glow 3s ease-in-out infinite;
 }
 
-/* inner glow ring that fades in on hover */
+/* inner glow ring that breathes on hover */
 .ds-project-card::after {
   content: "";
   position: absolute;
@@ -4727,7 +4788,62 @@ body,
 
 .ds-project-card:hover::after {
   opacity: 1;
-  border-color: color-mix(in srgb, var(--accent) 45%, #fff);
+  border-color: color-mix(in srgb, var(--accent) 55%, #fff);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, #fff);
+  animation: ds-ring-pulse 2.5s ease-in-out infinite;
+}
+
+/* moving shimmer across the card surface on hover */
+.ds-project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    color-mix(in srgb, var(--accent) 18%, #fff) 40%,
+    transparent 70%,
+    transparent 100%
+  );
+  transform: translateX(-110%);
+}
+
+.ds-project-card:hover::before {
+  opacity: 1;
+  animation: ds-shimmer 4s linear infinite;
+}
+
+@keyframes ds-card-glow {
+  0%, 100% {
+    box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 35%, transparent),
+      0 24px 64px color-mix(in srgb, var(--accent) 10%, #000);
+  }
+  50% {
+    box-shadow: 0 0 45px color-mix(in srgb, var(--accent) 50%, transparent),
+      0 24px 72px color-mix(in srgb, var(--accent) 16%, #000);
+  }
+}
+
+@keyframes ds-ring-pulse {
+  0%, 100% {
+    opacity: 0.85;
+    box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, #fff);
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 60%, #fff);
+    transform: scale(1.005);
+  }
+}
+
+@keyframes ds-shimmer {
+  0% { transform: translateX(-110%); }
+  40%, 100% { transform: translateX(130%); }
 }
 
 .ds-project-fallback {

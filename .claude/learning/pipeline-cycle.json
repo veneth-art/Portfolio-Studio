@@ -1,17 +1,17 @@
 {
-  "collectedAt": "2026-12-12T06:17:16.798Z",
-  "attributionMtime": 1797056236795.5796,
+  "collectedAt": "2026-12-12T09:39:02.104Z",
+  "attributionMtime": 1797068342102.7363,
   "circuitOpen": false,
   "runsLastMinute": 1,
-  "indexedAt": "2026-12-12T03:52:37.168Z",
+  "indexedAt": "2026-12-12T09:14:32.158Z",
   "runsFileMtime": 0,
   "runsFileSize": 0,
-  "analyzedAt": "2026-12-12T03:52:37.231Z",
+  "analyzedAt": "2026-12-12T09:14:32.204Z",
   "trace": {
     "errors": [],
-    "indexMs": 6,
-    "analyzeMs": 67,
-    "totalMs": 73,
-    "lastCompletedAt": "2026-12-12T03:52:37.239Z"
+    "indexMs": 3,
+    "analyzeMs": 47,
+    "totalMs": 51,
+    "lastCompletedAt": "2026-12-12T09:14:32.207Z"
   }
 }

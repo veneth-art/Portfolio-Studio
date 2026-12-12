@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T09:14:13.301Z",
+  "updatedAt": "2026-12-12T11:52:18.126Z",
   "updatedBy": "extension",
   "features": {
-    "autoOptimizer": false,
+    "autoOptimizer": true,
     "sessionSkillAdaptation": true,
     "autoApplyTaskProposals": true,
     "deterministicTaskProposals": true,

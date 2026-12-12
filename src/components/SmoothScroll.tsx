@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import Lenis from "lenis";
 
 interface SmoothScrollProps {
@@ -10,9 +10,10 @@ export default function SmoothScroll({ children, scrollLock }: SmoothScrollProps
   const lenisRef = useRef<Lenis | null>(null);
   const rafRef = useRef<number | null>(null);
 
-  useLayoutEffect(() => {
-    function createLenis() {
-      destroyLenis();
+  useEffect(() => {
+    if (scrollLock) return;
+
+    const timer = setTimeout(() => {
       const lenis = new Lenis({
         duration: 1.2,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -27,9 +28,10 @@ export default function SmoothScroll({ children, scrollLock }: SmoothScrollProps
         rafRef.current = requestAnimationFrame(raf);
       }
       rafRef.current = requestAnimationFrame(raf);
-    }
+    }, 0);
 
-    function destroyLenis() {
+    return () => {
+      clearTimeout(timer);
       if (rafRef.current) {
         cancelAnimationFrame(rafRef.current);
         rafRef.current = null;
@@ -38,16 +40,6 @@ export default function SmoothScroll({ children, scrollLock }: SmoothScrollProps
         lenisRef.current.destroy();
         lenisRef.current = null;
       }
-    }
-
-    if (scrollLock) {
-      destroyLenis();
-    } else {
-      createLenis();
-    }
-
-    return () => {
-      destroyLenis();
     };
   }, [scrollLock]);
 

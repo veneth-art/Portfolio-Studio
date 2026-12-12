@@ -1,0 +1,44 @@
+{
+  "name": "veneth-studio",
+  "description": "Veneth Studio - UI/UX Design and No-Code Development services portfolio.",
+  "version": "1.0.0",
+  "homepage": "https://venethstudio.com/",
+  "llms": "https://venethstudio.com/llms.txt",
+  "resources": [
+    {
+      "name": "Homepage",
+      "description": "Veneth Studio homepage with services, projects, reviews, and contact.",
+      "url": "https://venethstudio.com/",
+      "type": "text/html"
+    },
+    {
+      "name": "Services",
+      "description": "UI/UX design, website development, CMS dashboards, e-commerce, and portfolio websites.",
+      "url": "https://venethstudio.com/#services",
+      "type": "text/html"
+    },
+    {
+      "name": "Projects",
+      "description": "Featured project portfolio including GSSS & Co, Rhymer Corp, KARMA by Sapna, Ravanaa Events.",
+      "url": "https://venethstudio.com/#projects",
+      "type": "text/html"
+    },
+    {
+      "name": "Contact",
+      "description": "Contact form and contact details including email, WhatsApp, and Instagram.",
+      "url": "https://venethstudio.com/#contact",
+      "type": "text/html"
+    },
+    {
+      "name": "Sitemap",
+      "description": "XML sitemap listing all pages on the site.",
+      "url": "https://venethstudio.com/sitemap.xml",
+      "type": "application/xml"
+    }
+  ],
+  "contact": {
+    "email": "venethck34@gmail.com",
+    "whatsapp": "+91 90920 81231",
+    "instagram": "@veneth.studio"
+  }
+}

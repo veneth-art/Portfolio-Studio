@@ -1,7 +1,12 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
+// Cache computed particle colors so getComputedStyle (a forced reflow) is
+// only read once per theme instead of on every theme-change / mount.
+let cachedColors: ReturnType<typeof getParticleColors> | null = null;
+
 function getParticleColors() {
+  if (cachedColors) return cachedColors;
   const style = getComputedStyle(document.documentElement);
   const toRgb = (css: string): [number, number, number] => {
     const match = css.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
@@ -10,11 +15,16 @@ function getParticleColors() {
     }
     return [0.5, 0.5, 0.5];
   };
-  return {
+  cachedColors = {
     p1: toRgb(style.getPropertyValue("--particle-1").trim() || "rgba(201, 168, 76, 0.4)"),
     p2: toRgb(style.getPropertyValue("--particle-2").trim() || "rgba(251, 246, 238, 0.3)"),
     p3: toRgb(style.getPropertyValue("--particle-3").trim() || "rgba(141, 125, 107, 0.3)"),
   };
+  return cachedColors;
+}
+
+function resetParticleColorCache() {
+  cachedColors = null;
 }
 
 export default function ParticleBackground() {
@@ -106,6 +116,7 @@ export default function ParticleBackground() {
     window.addEventListener("resize", handleResize);
 
     const handleThemeChange = () => {
+      resetParticleColorCache();
       const newColors = getParticleColors();
       const ca = colorsArrayRef.current;
       if (!ca) return;

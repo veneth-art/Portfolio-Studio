@@ -6,7 +6,7 @@ Veneth ChandraKumar is a UI/UX Designer and No-Code Developer based in Trichy, T
 
 - [Home](/): Veneth Studio homepage showcasing services, projects, and client testimonials.
 - [Services](/#services): Website design & development, business websites, CMS dashboards, e-commerce sites, and portfolio websites.
-- [Projects](/#projects): Featured work including GSSS & Co, Rhymer Corp, KARMA by Sapna, Ravanaa Events, and more.
+- [Projects](/#projects): Featured work including GSSS & Co, Rhymer Corp, KARMA by Sapna, TAMT Travels, and more.
 - [Reviews](/#reviews): Client testimonials and feedback.
 - [Contact](/#contact): Contact form, email, WhatsApp, and Instagram links.
 

@@ -40,4 +40,30 @@ Thumbs.db
 #firebase
 firebase_tokens.json
 
+#webstorm
+.idea/
+
+#.claude
+.claude/
+.cursor/
+.kiro/
+
+#nextjs
+.next/  
+
+#public
+
+.claude/
+
+#gemini
+.gemini/ 
+
+#pnpm
+.pnpmfile.js
+
+#pub.sh
+pub.sh
+
+#test-deploy
+test-deploy.sh
 

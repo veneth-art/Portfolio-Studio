@@ -17,9 +17,9 @@
     "isGitRepo": true,
     "branchCount": 3,
     "trackedFileCount": 235,
-    "repoSizeKb": 79,
-    "commitsLast30d": 8,
-    "commitsTotal": 99,
+    "repoSizeKb": 0,
+    "commitsLast30d": 9,
+    "commitsTotal": 100,
     "projectAgeDays": 0,
     "authorCount30d": 1,
     "activityLevel": "moderate",
@@ -38,8 +38,8 @@
   },
   "costTracking": "full",
   "confidence": 0.75,
-  "detectedAt": "2026-12-12T11:52:17.852Z",
-  "appliedAt": "2026-12-12T11:52:17.852Z",
+  "detectedAt": "2026-12-13T04:34:24.480Z",
+  "appliedAt": "2026-12-13T04:34:24.480Z",
   "userPlan": "accept-detected",
-  "rationale": "Git analysis: 235 tracked files, 3 branches (3 local, 1 remote), 99 commits (8 last 30d), 1 author (30d), moderate activity, ~79 KB git objects. Remote git (https://github.com/veneth-art/Portfolio-Studio.git): 1 remote branch, 1 remote author (30d), via cache. Collaborative or multi-branch product — full sync and attribution."
+  "rationale": "Git analysis: 237 tracked files, 3 branches (3 local, 1 remote), 102 commits (11 last 30d), 1 author (30d), moderate activity, ~112 KB git objects. Remote git (https://github.com/veneth-art/Portfolio-Studio.git): 1 remote branch, 1 remote author (30d), via cache. Collaborative or multi-branch product — full sync and attribution."
 }

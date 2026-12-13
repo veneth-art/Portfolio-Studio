@@ -693,6 +693,9 @@ function ContactSection() {
   return (
     <section id="contact" className="ds-contact-sec" aria-labelledby="contact-heading">
       <div className="ds-section-wrap">
+        <div className="ds-eyes-top">
+          <GooglyEyes />
+        </div>
         <div className="sec-head ds-contact-head" data-reveal>
           <span className="eyebrow">Get in Touch</span>
           <h2 className="sec-h2" id="contact-heading">Let’s work <em>together</em></h2>
@@ -935,11 +938,17 @@ export default function App() {
               <div className="nav-av"><img src={VENETH_PHOTO} alt="Portrait of Veneth" width="38" height="38" /></div>
               <span className="nav-name">Veneth Studio</span>
             </div>
+            <div className={`nav-scrim${menuOpen ? " open" : ""}`} onClick={() => setMenuOpen(false)} aria-hidden="true" />
             <nav className={`nav-menu${menuOpen ? " open" : ""}`} role="navigation" aria-label="Main navigation">
+              <span className="nav-menu-label" aria-hidden="true">Menu</span>
               {[["services", "Services"], ["projects", "Work"], ["about", "About"], ["reviews", "Reviews"]].map(([id, label]) => (
                 <button key={id} className="nav-item" onClick={() => scrollTo(id)}>{label}</button>
               ))}
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="nav-cta" onClick={() => setMenuOpen(false)}>Contact</a>
+              <div className="nav-menu-foot">
+                <a href="mailto:venethck34@gmail.com">venethck34@gmail.com</a>
+                <span>Tamil Nadu, India</span>
+              </div>
             </nav>
             <button className="burger" onClick={() => setMenuOpen(v => !v)} aria-label="Toggle navigation menu" aria-expanded={menuOpen}>
               <span className={menuOpen ? "x" : ""} /><span className={menuOpen ? "x" : ""} /><span className={menuOpen ? "x" : ""} />

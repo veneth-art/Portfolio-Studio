@@ -246,6 +246,15 @@ select {
   gap: 2px
 }
 
+.nav-scrim {
+  display: none;
+}
+
+.nav-menu-label,
+.nav-menu-foot {
+  display: none;
+}
+
 .nav-item {
   font-size: clamp(13px, 0.9vw, 14px);
   font-weight: 500;
@@ -1054,7 +1063,7 @@ select {
   overflow: hidden;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
-  padding: 14px 0;
+  padding: 16px 0;
   background: var(--white)
 }
 
@@ -1078,26 +1087,8 @@ select {
 .marquee-wrap {
   overflow: hidden;
   position: relative;
-}
-
-.marquee-wrap::before,
-.marquee-wrap::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  width: 120px;
-  height: 100%;
-  z-index: 2;
-}
-
-.marquee-wrap::before {
-  left: 0;
-  background: linear-gradient(to right, var(--page-bg) 0%, transparent 100%);
-}
-
-.marquee-wrap::after {
-  right: 0;
-  background: linear-gradient(to left, var(--page-bg) 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
 }
 
 .marquee-track {
@@ -1139,7 +1130,7 @@ select {
   font-weight: 600;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--light);
+  color: rgba(240, 235, 224, 0.76);
   padding: 0 20px;
   white-space: nowrap;
   transition: color .25s
@@ -1153,6 +1144,23 @@ select {
   color: var(--accent);
   margin-left: 20px;
   font-size: clamp(7px, 0.6vw, 9px)
+}
+
+@media (max-width: 700px) {
+  .marquee-wrap {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 34px, #000 calc(100% - 34px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 34px, #000 calc(100% - 34px), transparent 100%);
+  }
+
+  .mq-item {
+    padding: 0 15px;
+    font-size: 10px;
+    letter-spacing: .12em;
+  }
+
+  .mq-sep {
+    margin-left: 15px;
+  }
 }
 
 /* ΓöÇΓöÇ SERVICES ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
@@ -2289,14 +2297,75 @@ select {
 }
 
 @media (max-width: 480px) {
+  .site-footer {
+    padding: 54px 0 34px;
+  }
+
   .ft-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 34px 18px;
+    padding-bottom: 30px;
     text-align: center;
   }
 
   .ft-brand-col {
+    grid-column: 1 / -1;
     align-items: center;
+    gap: 14px;
+  }
+
+  .ft-tagline {
+    max-width: 300px;
+  }
+
+  /* the long service list gets its own full-width band ... */
+  .ft-col:nth-child(2) {
+    grid-column: 1 / -1;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ... then the two short link groups share a row */
+  .ft-col {
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ft-col-title {
+    font-size: 11px;
+    letter-spacing: .16em;
+    color: var(--accent);
+  }
+
+  .ft-nav {
+    gap: 8px;
+  }
+
+  .ft-nav li a,
+  .ft-nav li span {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .ft-bottom {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding-top: 24px;
+    text-align: center;
+  }
+
+  .ft-copy,
+  .ft-made {
+    font-size: 12px;
+  }
+}
+
+/* below this the two short groups no longer fit side by side without wrapping the email */
+@media (max-width: 360px) {
+  .ft-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
   }
 }
 
@@ -2640,43 +2709,131 @@ select {
     padding: 0 24px
   }
 
+  .nav-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-sticky);
+    background: rgba(8, 6, 4, 0.62);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .4s ease;
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+  }
+
+  .nav-scrim.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
   .nav-menu {
     position: fixed;
     top: 0;
     right: 0;
     bottom: 0;
-    width: 260px;
-    background: var(--white);
-    border-left: 1px solid var(--border);
+    display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    padding: 72px 24px 250px;
-    gap: 4px;
-    transform: translateX(110%);
-    transition: transform .38s cubic-bezier(.4, 0, .2, 1);
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    width: min(84vw, 350px);
+    padding: calc(78px + env(safe-area-inset-top, 0px)) 26px calc(26px + env(safe-area-inset-bottom, 0px));
+    background:
+      radial-gradient(130% 70% at 100% 0%, rgba(212, 176, 90, 0.13), transparent 62%),
+      linear-gradient(180deg, #211c16 0%, #17130f 100%);
+    border-left: 1px solid rgba(212, 176, 90, 0.18);
+    border-radius: 26px 0 0 26px;
+    box-shadow: -32px 0 80px rgba(0, 0, 0, 0.55);
+    transform: translateX(104%);
+    transition: transform .46s cubic-bezier(.22, 1, .36, 1);
     z-index: var(--z-sticky);
-    box-shadow: -12px 0 40px rgba(0, 0, 0, .1);
     overflow-y: auto;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
+    counter-reset: navnum;
   }
 
   .nav-menu.open {
     transform: translateX(0)
   }
 
+  .nav-menu-label {
+    display: block;
+    margin: 0 0 16px 4px;
+    color: rgba(212, 176, 90, 0.72);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+
   .nav-item {
+    counter-increment: navnum;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
     width: 100%;
-    padding: 12px 16px;
-    border-radius: 10px
+    padding: 16px 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 0;
+    color: var(--text-primary);
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-align: left;
+    transition: color .3s ease, padding-left .3s ease;
+  }
+
+  .nav-item::before {
+    content: "0" counter(navnum);
+    color: rgba(212, 176, 90, 0.85);
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+  }
+
+  .nav-item:hover {
+    background: none;
+    color: var(--accent);
+    padding-left: 10px;
   }
 
   .nav-cta {
     width: 100%;
+    margin: auto 0 0;
+    padding: 15px 20px;
+    border-radius: 999px;
+    background: var(--dark);
+    color: var(--cream);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
     text-align: center;
-    margin-left: 0;
-    margin-top: 12px;
-    padding: 12px
+  }
+
+  .nav-menu-foot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-top: 18px;
+    color: rgba(240, 235, 224, 0.45);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+
+  .nav-menu-foot a {
+    color: rgba(240, 235, 224, 0.72);
+    transition: color .25s;
+  }
+
+  .nav-menu-foot a:hover {
+    color: var(--accent)
   }
 
   .burger {
@@ -2938,8 +3095,7 @@ select {
     gap: 40px
   }
 
-  .about-photo-frame {
-    max-width: 280px;
+  .about-profile-card {
     margin: 0 auto
   }
 }
@@ -4926,6 +5082,7 @@ body,
   line-height: 1.6;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
+  line-clamp: 3;
 }
 
 .project-stack-feats {
@@ -4957,6 +5114,7 @@ body,
 
   .projects-scroll-stack .project-stack-desc {
     -webkit-line-clamp: 4;
+    line-clamp: 4;
   }
 }
 
@@ -4970,6 +5128,7 @@ body,
 @media (min-width: 701px) and (max-width: 900px) {
   .projects-scroll-stack .project-stack-desc {
     -webkit-line-clamp: 5;
+    line-clamp: 5;
   }
 }
 
@@ -4977,12 +5136,13 @@ body,
 @media (max-width: 700px) {
   .projects-scroll-stack .scroll-stack-card {
     justify-content: flex-start;
-    height: clamp(330px, 58vh, 420px);
+    height: clamp(420px, 64vh, 470px);
   }
 
   .projects-scroll-stack .project-stack-content {
+    flex: 0 0 auto;
     justify-content: flex-start;
-    gap: 14px;
+    gap: 16px;
   }
 
   /* the copy stacks from the top so it clears the footer thumb band */
@@ -4995,19 +5155,24 @@ body,
     margin-top: 0;
   }
 
+  /* media panel joins the flex flow: it can never overlap the copy */
   .projects-scroll-stack .scroll-stack-card::after {
-    top: auto;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    position: relative;
+    inset: auto;
+    order: 2;
+    flex: 1 1 auto;
+    min-height: 96px;
     width: auto;
-    height: 44%;
-    border-radius: inherit;
-    background-position: center 24%;
-    box-shadow: none;
+    height: auto;
+    margin-top: 20px;
+    border-radius: 14px;
+    background-position: center top;
+    box-shadow:
+      0 14px 30px -18px rgba(0, 0, 0, 0.8),
+      0 0 0 1px rgba(255, 255, 255, 0.1);
+    -webkit-mask-image: none;
+    mask-image: none;
     transform: none;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.55) 22%, #000 46%, #000 100%);
-    mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.55) 22%, #000 46%, #000 100%);
   }
 
   .projects-scroll-stack .scroll-stack-card:hover::after {
@@ -5021,7 +5186,9 @@ body,
   }
 
   .projects-scroll-stack .scroll-stack-card {
-    height: clamp(300px, 44vh, 360px);
+    /* height is set by the copy so the description never ends in an ellipsis */
+    height: auto;
+    min-height: clamp(440px, 54vh, 470px);
     padding: 20px;
     border-radius: 20px;
   }
@@ -5031,7 +5198,10 @@ body,
   }
 
   .project-stack-desc {
-    -webkit-line-clamp: 2;
+    display: block;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
   }
 
   .project-stack-feats {
@@ -5446,6 +5616,11 @@ body,
   margin-bottom: 24px;
 }
 
+/* only shown when the contact grid collapses to one column */
+.ds-eyes-top {
+  display: none;
+}
+
 .ds-eye {
   position: relative;
   width: 52px;
@@ -5590,6 +5765,17 @@ body,
 
   .ds-eyes {
     justify-content: flex-start;
+  }
+
+  /* on stacked layouts the eyes move to the top of the section instead of dangling under the button */
+  .ds-contact-info > .ds-eyes {
+    display: none;
+  }
+
+  .ds-eyes-top {
+    display: flex;
+    justify-content: center;
+    margin: 0 0 8px;
   }
 }
 

@@ -1,6 +1,8 @@
 import React, { useEffect, useState, useCallback, useRef } from "react";
 import { VENETH_PHOTO } from "./data/veneth_photo";
 import SmoothScroll from "./components/SmoothScroll";
+import ProfileCard from "./components/ProfileCard";
+import ScrollStack, { ScrollStackItem } from "./components/ScrollStack";
 
 class ParticleBoundary extends React.Component<{ children: React.ReactNode }, { hasError: boolean }> {
   constructor(props: { children: React.ReactNode }) {
@@ -61,6 +63,7 @@ interface Project {
   liveUrl: string | null;
   embedUrl?: string;
   thumb: string | null;
+  thumbPos?: string;
   accent: string;
   description: string;
   features: string[];
@@ -136,6 +139,7 @@ const PROJECTS: Project[] = [
     liveUrl: "https://msfurniture.base44.app/",
     accent: "#8b5a2b",
     thumb: "/images/projects/msfurniture.png",
+    thumbPos: "left center",
     ongoing: false,
     description: "Factory-direct steel and wooden furniture manufacturer based in Pettai, Tirunelveli. Heavy-gauge steel almirahs, durable cots, custom wooden wardrobes, and bulk B2B furniture at direct workshop prices.",
     features: [
@@ -153,6 +157,7 @@ const PROJECTS: Project[] = [
     subtitle: "Real Estate · Web Design",
     liveUrl: "https://rhymer-corp.web.app/",
     thumb: "/images/projects/rhymer-corp.jpg",
+    thumbPos: "left center",
     accent: "#4a90d9",
     description: "Designed and developed a modern, responsive website for a real estate company to showcase Land, Projects, and Investments — focused on building trust, generating qualified leads, and providing a premium browsing experience.",
     features: [
@@ -206,6 +211,7 @@ const PROJECTS: Project[] = [
     subtitle: "Travel & Transport · Web Design",
     liveUrl: "https://tamt-travel.base44.app/",
     thumb: "/images/projects/tamt-travels.png",
+    thumbPos: "left center",
     accent: "#e8870b",
     description: "Designed and developed a premium website for TAMT Travels — a trusted travel and transportation company established in 1967, offering cars, vans, and buses for everyday travel and unforgettable group journeys.",
     features: [
@@ -1035,76 +1041,52 @@ export default function App() {
                 </p>
               </div>
 
-              <div className="ds-projects-list">
-                {PROJECTS.map((p, idx) => {
-                  const previewSrc = p.embedUrl || p.liveUrl;
-                  return (
-                    <article
-                      key={p.id}
-                      className="ds-project-card"
-                      data-reveal
-                      style={{ "--d": `${Math.min(idx, 5) * 0.06}s` } as React.CSSProperties}
-                    >
-                      <div className="ds-project-fallback" aria-hidden="true">
-                        <span className="ds-fallback-num">{p.num}</span>
+              <ScrollStack
+                className="projects-scroll-stack"
+                itemDistance={100}
+                itemStackDistance={30}
+                stackPosition="18%"
+                itemScale={0.04}
+                baseScale={0.9}
+                dimAmount={0.45}
+                blurAmount={2}
+                tiltAmount={2}
+                rotationAmount={0.6}
+                holdDistance={220}
+                smoothScroll={false}
+                useWindowScroll
+              >
+                {PROJECTS.map(p => (
+                  <ScrollStackItem
+                    key={p.id}
+                    itemClassName="project-stack-card"
+                    style={{
+                      "--project-accent": p.accent,
+                      ...(p.thumb ? { "--project-thumb": `url("${p.thumb}")` } : null),
+                      ...(p.thumbPos ? { "--project-thumb-pos": p.thumbPos } : null),
+                    } as React.CSSProperties}
+                  >
+                    <div className="project-stack-content">
+                      <div className="project-stack-meta">
+                        <span className="card-tag">{p.num} / {p.tag}</span>
+                        {p.liveUrl && (
+                          <a className="project-stack-link" href={p.liveUrl} target="_blank" rel="noreferrer">
+                            View Live <span aria-hidden="true">↗</span>
+                          </a>
+                        )}
                       </div>
-
-                      {p.thumb ? (
-                        <img
-                          className="ds-project-preview ds-project-thumb"
-                          src={p.thumb}
-                          alt={`${p.title} website preview`}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      ) : previewSrc ? (
-                        <iframe
-                          className="ds-project-preview"
-                          src={previewSrc}
-                          title={`Live preview of ${p.title}`}
-                          loading="lazy"
-                          tabIndex={-1}
-                          sandbox="allow-scripts allow-same-origin"
-                        />
-                      ) : null}
-
-                      <div className="ds-project-overlay" aria-hidden="true" />
-
-                      {p.liveUrl && (
-                        <a
-                          className="ds-project-link"
-                          href={p.liveUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`Open ${p.title} live site`}
-                        >
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <path d="M7 17 17 7" />
-                            <path d="M7 7h10v10" />
-                          </svg>
-                        </a>
-                      )}
-
-                      <div className="ds-project-meta">
-                        <div className="ds-project-index-row">
-                          <span className="ds-project-index">{p.num}</span>
-                          {p.ongoing && <span className="ds-project-status">Ongoing</span>}
-                        </div>
-                        <h3 className="ds-project-title">
-                          <button
-                            type="button"
-                            className="ds-project-title-btn"
-                            onClick={() => setPreviewProj(p)}
-                          >
-                            {p.title}
-                          </button>
-                        </h3>
-                        <span className="ds-project-category">{p.subtitle}</span>
+                      <div className="project-stack-body">
+                        <h3 className="project-stack-title">{p.title}</h3>
+                        <p className="project-stack-sub">{p.subtitle}</p>
+                        <p className="project-stack-desc">{p.description}</p>
+                        <ul className="project-stack-feats">
+                          {p.features.slice(0, 3).map(f => <li key={f}>{f}</li>)}
+                        </ul>
                       </div>
-                    </article>
-                  );
-                })}
-              </div>
+                    </div>
+                  </ScrollStackItem>
+                ))}
+              </ScrollStack>
             </div>
           </section>
 
@@ -1113,15 +1095,26 @@ export default function App() {
             <div className="sec-wrap">
               <div className="about-grid">
                 <div className="about-photo-col" data-reveal>
-                  <div className="about-photo-frame">
-                    <img src="/images/hero/veneth-hero.webp" alt="Veneth ChandraKumar portrait" className="about-photo" width="400" height="533" loading="eager" fetchPriority="high" />
-                    <div className="apf-deco" />
-                    <div className="apf-badge">
-                      <span className="apf-name">Veneth ChandraKumar</span>
-                      <span className="apf-role">UI/UX Designer · Vibe Coding</span>
-                      <span className="apf-loc">📍 Trichy, Tamil Nadu</span>
-                    </div>
-                  </div>
+                  <ProfileCard
+                    avatarUrl="/images/hero/veneth-hero.webp"
+                    miniAvatarUrl="/images/hero/veneth-hero.webp"
+                    name="Veneth ChandraKumar"
+                    title="UI/UX Designer · Vibe Coding"
+                    handle="venethck34"
+                    status="Available for projects"
+                    statusColor="var(--accent)"
+                    contactText="Contact Me"
+                    onContactClick={() => (window.location.href = "mailto:venethck34@gmail.com")}
+                    theme="dark"
+                    radius={20}
+                    holo={0.85}
+                    glare={0.45}
+                    enableTilt={true}
+                    tiltStrength={10}
+                    parallax={8}
+                    intro={true}
+                    className="about-profile-card"
+                  />
                 </div>
                 <div className="about-content" data-reveal style={{ "--d": ".15s" } as React.CSSProperties}>
                   <span className="eyebrow">About Me</span>

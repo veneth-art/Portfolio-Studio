@@ -72,6 +72,7 @@ body {
   font-size: clamp(14px, 1vw, 15px);
   line-height: 1.7;
   overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   cursor: none;
   transition: background .35s ease, color .35s ease;
@@ -4744,106 +4745,251 @@ body,
   background: var(--card-bg);
 }
 
-.ds-projects-list {
-  display: flex;
-  flex-direction: column;
-  gap: 36px;
-  max-width: 960px;
+.card-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+/* ── PROJECTS SCROLL STACK ── */
+.scroll-stack.projects-scroll-stack {
+  max-width: 1040px;
   margin: 0 auto;
 }
 
-.ds-project-card {
-  position: relative;
+.projects-scroll-stack .scroll-stack__inner {
+  padding-inline: clamp(12px, 3vw, 32px);
+}
+
+.projects-scroll-stack .scroll-stack-card {
+  display: flex;
+  flex-direction: column;
+  height: clamp(340px, 44vh, 430px);
+  padding: clamp(24px, 3.4vw, 40px);
+  border: 1px solid color-mix(in srgb, var(--project-accent, #8b5a2b) 46%, rgba(255, 255, 255, 0.18));
+  border-radius: 26px;
+  background-color: #14100b;
+  background-image:
+    radial-gradient(88% 132% at 4% 0%, color-mix(in srgb, var(--project-accent, #8b5a2b) 34%, transparent) 0%, transparent 64%),
+    linear-gradient(152deg, color-mix(in srgb, var(--project-accent, #8b5a2b) 58%, #17120c) 0%, color-mix(in srgb, var(--project-accent, #8b5a2b) 22%, #17120c) 44%, #14100b 100%);
+  color: #f8f3e8;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 26px 60px -28px rgba(0, 0, 0, 0.72);
   overflow: hidden;
-  width: 100%;
-  height: clamp(380px, 56vh, 520px);
-  border: 1px solid var(--border);
-  border-radius: 28px;
-  background: var(--page-bg);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  isolation: isolate;
 }
 
-.ds-project-card:hover {
-  border-color: color-mix(in srgb, var(--accent) 30%, var(--border2));
-  transform: translateY(-6px);
-  box-shadow: 0 0 26px color-mix(in srgb, var(--accent) 18%, transparent),
-    0 20px 56px color-mix(in srgb, var(--accent) 6%, #000);
-  animation: ds-card-glow 4s ease-in-out infinite;
-}
-
-/* inner glow ring that breathes softly on hover */
-.ds-project-card::after {
+/* project thumb floats as a preview panel on the right of the card */
+.projects-scroll-stack .scroll-stack-card::after {
   content: "";
   position: absolute;
-  inset: 1px;
-  border-radius: 27px;
-  border: 1px solid transparent;
-  pointer-events: none;
+  top: clamp(58px, 5.8vw, 72px);
+  right: clamp(20px, 3vw, 32px);
+  bottom: clamp(20px, 3vw, 30px);
   z-index: 0;
-  opacity: 0;
-  transition: opacity 0.3s ease, border-color 0.3s ease;
+  width: min(50%, 452px);
+  background-image: var(--project-thumb, none);
+  background-repeat: no-repeat;
+  background-position: var(--project-thumb-pos, center);
+  background-size: cover;
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 28px 55px -22px rgba(0, 0, 0, 0.78),
+    0 2px 6px rgba(0, 0, 0, 0.35);
+  transform: rotate(-1.1deg);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
 }
 
-.ds-project-card:hover::after {
-  opacity: 0.6;
-  border-color: color-mix(in srgb, var(--accent) 28%, #fff);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 20%, #fff);
-  animation: ds-ring-pulse 3s ease-in-out infinite;
+.projects-scroll-stack .scroll-stack-card:hover::after {
+  transform: rotate(0deg) scale(1.015);
 }
 
-/* moving shimmer across the card surface on hover */
-.ds-project-card::before {
+/* soft sheen + bottom scrim so the copy keeps its contrast */
+.projects-scroll-stack .scroll-stack-card::before {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 26%),
+    linear-gradient(0deg, rgba(8, 6, 4, 0.42) 0%, transparent 46%),
+    radial-gradient(120% 120% at 100% 0%, rgba(255, 255, 255, 0.05), transparent 58%);
   pointer-events: none;
-  z-index: 0;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  background: linear-gradient(
-    120deg,
-    transparent 0%,
-    color-mix(in srgb, var(--accent) 10%, #fff) 40%,
-    transparent 70%,
-    transparent 100%
-  );
-  transform: translateX(-110%);
 }
 
-.ds-project-card:hover::before {
-  opacity: 0.5;
-  animation: ds-shimmer 5s linear infinite;
+.project-stack-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
 }
 
-@keyframes ds-card-glow {
-  0%, 100% {
-    box-shadow: 0 0 26px color-mix(in srgb, var(--accent) 18%, transparent),
-      0 20px 56px color-mix(in srgb, var(--accent) 6%, #000);
+.project-stack-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.project-stack-card .card-tag {
+  color: rgba(255, 250, 240, 0.78);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+.project-stack-link {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fffaf0;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.project-stack-link:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.38);
+}
+
+.project-stack-title {
+  margin: 0;
+  color: #fffaf0;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.project-stack-sub {
+  margin: 8px 0 0;
+  color: rgba(255, 250, 240, 0.66);
+  font-size: clamp(10px, 0.9vw, 11px);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.project-stack-desc {
+  display: -webkit-box;
+  max-width: 60ch;
+  margin: 12px 0 0;
+  overflow: hidden;
+  color: rgba(255, 250, 240, 0.82);
+  font-size: clamp(13px, 1.05vw, 15px);
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.project-stack-feats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-stack-feats li {
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.18);
+  color: rgba(255, 250, 240, 0.86);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 901px) {
+  .projects-scroll-stack .project-stack-body {
+    max-width: min(46%, 430px);
   }
-  50% {
-    box-shadow: 0 0 34px color-mix(in srgb, var(--accent) 28%, transparent),
-      0 20px 64px color-mix(in srgb, var(--accent) 10%, #000);
+
+  .projects-scroll-stack .project-stack-desc {
+    -webkit-line-clamp: 4;
   }
 }
 
-@keyframes ds-ring-pulse {
-  0%, 100% {
-    opacity: 0.55;
-    box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 20%, #fff);
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.75;
-    box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 30%, #fff);
-    transform: scale(1.004);
+@media (max-width: 900px) {
+  .projects-scroll-stack .scroll-stack-card {
+    height: clamp(320px, 46vh, 400px);
   }
 }
 
-@keyframes ds-shimmer {
-  0% { transform: translateX(-110%); }
-  40%, 100% { transform: translateX(130%); }
+/* small screens stack the thumb as a footer band instead of a side panel */
+@media (max-width: 700px) {
+  .projects-scroll-stack .scroll-stack-card {
+    justify-content: flex-start;
+    height: clamp(330px, 58vh, 420px);
+  }
+
+  .projects-scroll-stack .project-stack-content {
+    justify-content: flex-start;
+    gap: 14px;
+  }
+
+  .projects-scroll-stack .scroll-stack-card::after {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    height: 44%;
+    border-radius: inherit;
+    background-position: center 24%;
+    box-shadow: none;
+    transform: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.55) 22%, #000 46%, #000 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.55) 22%, #000 46%, #000 100%);
+  }
+
+  .projects-scroll-stack .scroll-stack-card:hover::after {
+    transform: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .scroll-stack.projects-scroll-stack {
+    max-width: none;
+  }
+
+  .projects-scroll-stack .scroll-stack-card {
+    height: clamp(300px, 44vh, 360px);
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .project-stack-title {
+    font-size: clamp(24px, 7vw, 30px);
+  }
+
+  .project-stack-desc {
+    -webkit-line-clamp: 2;
+  }
+
+  .project-stack-feats {
+    display: none;
+  }
 }
 
 .ds-project-fallback {

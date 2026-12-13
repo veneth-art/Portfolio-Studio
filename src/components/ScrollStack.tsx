@@ -1,223 +1,364 @@
-import React, { useLayoutEffect, useRef, useCallback, useEffect } from 'react';
-import type { ReactNode } from 'react';
+'use client';
+
+import { Children, Fragment, isValidElement, useLayoutEffect, useRef } from 'react';
 import './ScrollStack.css';
 
-export interface ScrollStackItemProps {
-  itemClassName?: string;
-  children: ReactNode;
-}
+const resolveOffset = (value, size) => {
+  if (typeof value === 'number') return value;
+  const text = String(value).trim();
+  if (text.endsWith('%')) return (parseFloat(text) / 100) * size;
+  return parseFloat(text) || 0;
+};
 
-export const ScrollStackItem: React.FC<ScrollStackItemProps> = ({ children, itemClassName = '' }) => (
-  <div className={`scroll-stack-card ${itemClassName}`.trim()}>{children}</div>
+const scrollsInside = (node, stop, delta) => {
+  for (let element = node; element && element !== stop; element = element.parentElement) {
+    if (element.scrollHeight <= element.clientHeight + 1) continue;
+    const overflow = getComputedStyle(element).overflowY;
+    if (overflow !== 'auto' && overflow !== 'scroll') continue;
+    if (delta > 0 ? element.scrollTop + element.clientHeight < element.scrollHeight - 1 : element.scrollTop > 0) {
+      return true;
+    }
+  }
+  return false;
+};
+
+export const ScrollStackItem = ({ children, itemClassName = '', style }) => (
+  <div className={`scroll-stack-card ${itemClassName}`.trim()} style={style}>
+    {children}
+    <span className="scroll-stack-card__shade" aria-hidden="true" />
+  </div>
 );
 
-interface ScrollStackProps {
-  className?: string;
-  children: ReactNode;
-  itemDistance?: number;
-  itemScale?: number;
-  itemStackDistance?: number;
-  stackPosition?: string;
-  scaleEndPosition?: string;
-  baseScale?: number;
-  scaleDuration?: number;
-  rotationAmount?: number;
-  blurAmount?: number;
-  useWindowScroll?: boolean;
-  onStackComplete?: () => void;
-  active?: boolean;
-}
-
-const ScrollStack: React.FC<ScrollStackProps> = ({
+const ScrollStack = ({
   children,
   className = '',
   itemDistance = 100,
-  itemScale = 0.03,
-  itemStackDistance = 30,
-  stackPosition = '20%',
-  scaleEndPosition = '10%',
-  baseScale = 0.85,
-  scaleDuration = 0.5,
-  rotationAmount = 0,
+  itemStackDistance = 24,
+  stackPosition = '15%',
+  itemScale = 0.05,
+  baseScale = 0.8,
+  dimAmount = 0.2,
   blurAmount = 0,
+  tiltAmount = 0,
+  rotationAmount = 0,
+  holdDistance = 200,
+  smoothScroll = true,
+  snap = false,
   useWindowScroll = false,
-  onStackComplete,
-  active = true
+  onStackComplete = null
 }) => {
-  const scrollerRef = useRef<HTMLDivElement>(null);
-  const stackCompletedRef = useRef(false);
-  const activeRef = useRef(active);
-  const cardsRef = useRef<HTMLElement[]>([]);
-  const offsetsRef = useRef<number[]>([]);
-  const endOffsetRef = useRef(0);
-  const lastScrollYRef = useRef(-1);
-  const applyRef = useRef<() => void>(() => {});
-
-  activeRef.current = active;
-
-  const parsePercentage = useCallback((value: string | number, containerHeight: number) => {
-    if (typeof value === 'string' && value.includes('%')) {
-      return (parseFloat(value) / 100) * containerHeight;
-    }
-    return parseFloat(value as string);
-  }, []);
-
-  const apply = useCallback(() => {
-    const cards = cardsRef.current;
-    if (!cards.length) return;
-
-    const scrollTop = useWindowScroll
-      ? window.scrollY
-      : scrollerRef.current!.scrollTop;
-
-    if (scrollTop === lastScrollYRef.current) return;
-    lastScrollYRef.current = scrollTop;
-
-    const containerHeight = useWindowScroll
-      ? document.documentElement.clientHeight
-      : scrollerRef.current!.clientHeight;
-
-    const stackPositionPx = parsePercentage(stackPosition, containerHeight);
-    const scaleEndPositionPx = parsePercentage(scaleEndPosition, containerHeight);
-    const pinEnd = endOffsetRef.current - containerHeight / 2;
-
-    for (let i = 0; i < cards.length; i++) {
-      const card = cards[i];
-      if (!card) continue;
-
-      const cardTop = offsetsRef.current[i];
-      const triggerStart = cardTop - stackPositionPx - itemStackDistance * i;
-      const triggerEnd = cardTop - scaleEndPositionPx;
-
-      const progress = scrollTop < triggerStart ? 0 : scrollTop > triggerEnd ? 1 : (scrollTop - triggerStart) / (triggerEnd - triggerStart);
-      const targetScale = baseScale + i * itemScale;
-      const s = (1 - progress * (1 - targetScale)).toFixed(4);
-
-      let y = 0;
-      if (scrollTop > triggerStart) {
-        y = scrollTop > pinEnd
-          ? Math.round(pinEnd - cardTop + stackPositionPx + itemStackDistance * i)
-          : Math.round(scrollTop - cardTop + stackPositionPx + itemStackDistance * i);
-      }
-
-      card.style.transform = `translate3d(0,${y}px,0) scale(${s})`;
-    }
-  }, [
-    itemScale,
-    itemStackDistance,
-    stackPosition,
-    scaleEndPosition,
-    baseScale,
-    rotationAmount,
-    blurAmount,
-    useWindowScroll,
-    onStackComplete,
-    parsePercentage
-  ]);
-
-  applyRef.current = apply;
-
-  const recalc = useCallback(() => {
-    const cards = cardsRef.current;
-    if (!cards.length) return;
-
-    // Reset transforms to get un-transformed positions
-    cards.forEach(c => {
-      c.style.transform = 'none';
-    });
-
-    offsetsRef.current = cards.map(c => {
-      if (useWindowScroll) {
-        const r = c.getBoundingClientRect();
-        return r.top + window.scrollY;
-      }
-      return c.offsetTop;
-    });
-
-    if (useWindowScroll) {
-      const e = document.querySelector('.scroll-stack-end');
-      if (e) {
-        const r = e.getBoundingClientRect();
-        endOffsetRef.current = r.top + window.scrollY;
-      }
-    } else {
-      const e = scrollerRef.current?.querySelector('.scroll-stack-end');
-      if (e) {
-        endOffsetRef.current = (e as HTMLElement).offsetTop;
-      }
-    }
-
-    // Force apply immediately
-    lastScrollYRef.current = -1;
-    apply();
-  }, [useWindowScroll, apply]);
+  const rootRef = useRef(null);
+  const innerRef = useRef(null);
+  const endRef = useRef(null);
+  const settingsRef = useRef(null);
+  const scheduleRef = useRef(null);
+  const items = Children.toArray(children);
 
   useLayoutEffect(() => {
-    const scroller = scrollerRef.current;
-    if (!scroller) return;
+    settingsRef.current = {
+      itemDistance,
+      itemStackDistance,
+      stackPosition,
+      itemScale,
+      baseScale,
+      dimAmount,
+      blurAmount,
+      tiltAmount,
+      rotationAmount,
+      holdDistance,
+      smoothScroll,
+      snap,
+      onStackComplete
+    };
+    scheduleRef.current?.();
+  });
 
-    const cards = Array.from(
-      useWindowScroll
-        ? document.querySelectorAll('.scroll-stack-card')
-        : scroller.querySelectorAll('.scroll-stack-card')
-    ) as HTMLElement[];
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    const inner = innerRef.current;
+    const end = endRef.current;
+    if (!root || !inner || !end) return undefined;
 
-    cardsRef.current = cards;
+    const windowed = useWindowScroll;
+    const target = windowed ? window : root;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const cache = new Map();
+    let frame = 0;
+    let glide = 0;
+    let rest = 0;
+    let complete = false;
+    let gliding = false;
+    let pressed = false;
+    let current = 0;
+    let goal = 0;
+    let written = 0;
+    let last = 0;
+    let points = [];
+    let reach = 0;
 
-    cards.forEach((card, i) => {
-      if (i < cards.length - 1) card.style.marginBottom = `${itemDistance}px`;
-      card.style.transformOrigin = 'top center';
-      card.style.willChange = 'transform';
-      card.style.zIndex = `${i}`;
-    });
+    const readScroll = () => (windowed ? window.scrollY : root.scrollTop);
+    const maxScroll = () =>
+      windowed ? document.documentElement.scrollHeight - window.innerHeight : root.scrollHeight - root.clientHeight;
+    const writeScroll = value => {
+      written = value;
+      target.scrollTo({ top: value, behavior: 'instant' });
+    };
 
-    recalc();
+    const write = (key, value, apply) => {
+      if (cache.get(key) === value) return false;
+      cache.set(key, value);
+      apply(value);
+      return true;
+    };
 
-    if (useWindowScroll) {
-      let rafId: number;
-      const tick = () => {
-        rafId = requestAnimationFrame(tick);
-        if (activeRef.current && applyRef.current) {
-          applyRef.current();
-        }
-      };
-      rafId = requestAnimationFrame(tick);
+    let entries = [];
+    let measured = '';
 
-      window.addEventListener('resize', recalc, { passive: true });
+    // Sticky offsets leak into offsetTop/getBoundingClientRect, so flow positions
+    // are sampled once per layout with stickiness lifted for that same frame.
+    const measure = (stackTop, offset, slotEls) => {
+      const saved = slotEls.map(slot => [slot.style.position, slot.style.top]);
+      slotEls.forEach(slot => {
+        slot.style.position = 'static';
+      });
+      const viewTop = windowed ? 0 : root.getBoundingClientRect().top + root.clientTop;
+      const scroll = readScroll();
+      entries = slotEls.map((slot, i) => {
+        const top = slot.getBoundingClientRect().top + scroll - viewTop;
+        return top - stackTop - i * offset;
+      });
+      saved.forEach(([position, top], i) => {
+        slotEls[i].style.position = position;
+        slotEls[i].style.top = top;
+      });
+      measured = slotEls.map(slot => slot.offsetHeight).join('|');
+    };
 
-      return () => {
-        cancelAnimationFrame(rafId);
-        window.removeEventListener('resize', recalc);
-        cardsRef.current = [];
-        offsetsRef.current = [];
-        endOffsetRef.current = 0;
-        stackCompletedRef.current = false;
-      };
-    }
+    const update = () => {
+      frame = 0;
+      const settings = settingsRef.current;
+      const slots = Array.from(inner.children).filter(child => child.hasAttribute('data-stack-slot'));
+      if (!settings || !slots.length) return;
+
+      const viewHeight = windowed ? window.innerHeight : root.clientHeight;
+      const stackTop = resolveOffset(settings.stackPosition, viewHeight);
+      const offset = settings.itemStackDistance;
+      const heights = slots.map(slot => slot.offsetHeight);
+      const lastPin = stackTop + (slots.length - 1) * offset;
+      const padTop = windowed ? 0 : stackTop;
+      const endHeight =
+        settings.holdDistance + (windowed ? 0 : Math.max(0, viewHeight - lastPin - heights[heights.length - 1]));
+
+      let moved = write('padTop', padTop, value => {
+        inner.style.paddingTop = `${value}px`;
+      });
+      moved =
+        write('endHeight', endHeight, value => {
+          end.style.height = `${value}px`;
+        }) || moved;
+
+      slots.forEach((slot, i) => {
+        const pin = `${Math.round(stackTop + i * offset)}px`;
+        write(`pinTop${i}`, pin, value => {
+          slot.style.top = value;
+        });
+        slot.style.position = 'sticky';
+      });
+
+      const scrollY = readScroll();
+      const signature = heights.join('|');
+      if (signature !== measured) measure(stackTop, offset, slots);
+      points = entries.slice();
+      reach = Math.max(40, (heights[0] + settings.itemDistance - offset) / 2);
+
+      // A card is "front" once its flow top reaches its sticky pin. Later cards keep
+      // sliding over it, so only cards below the front card may be blurred/dimmed.
+      let frontIndex = 0;
+      for (let i = 0; i < slots.length; i += 1) {
+        if (scrollY >= points[i] - 1) frontIndex = i;
+      }
+
+      // Blur/dim ramps up while the next card is sliding over the current one,
+      // so the card on top always stays crisp.
+      const depths = points.map((_, i) => {
+        if (i >= frontIndex) return 0;
+        const coveredAt = points[i + 1];
+        const span = Math.max(1, heights[i] * 0.72);
+        return Math.max(0, Math.min(1, (scrollY - coveredAt) / span));
+      });
+
+      const dimStep = Math.min(Math.max(settings.dimAmount, 0), 1);
+      slots.forEach((slot, i) => {
+        const card = slot.firstElementChild;
+        if (!card) return;
+        const depth = depths[i];
+        const lean = Math.min(depth, 1);
+        const scale = Math.max(Math.min(settings.baseScale, 1), 1 - depth * settings.itemScale);
+        const tilt = -lean * settings.tiltAmount;
+        const turn = lean * settings.rotationAmount * (i % 2 ? -1 : 1);
+        const blur = depth * settings.blurAmount;
+        const dim = 1 - Math.pow(1 - dimStep, depth);
+        const transform =
+          depth < 0.0005
+            ? ''
+            : `rotateX(${tilt.toFixed(2)}deg) rotate(${turn.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+        write(`transform${i}`, transform, value => {
+          card.style.transform = value;
+        });
+        write(`filter${i}`, blur > 0.01 ? `blur(${blur.toFixed(2)}px)` : '', value => {
+          card.style.filter = value;
+        });
+        write(`dim${i}`, dim.toFixed(3), value => {
+          card.style.setProperty('--scroll-stack-dim', value);
+        });
+      });
+
+      const done = slots.length > 1 && frontIndex >= slots.length - 1;
+      if (done !== complete) {
+        complete = done;
+        if (done) settings.onStackComplete?.();
+      }
+
+      if (moved) schedule();
+    };
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    const step = now => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (Math.abs(readScroll() - written) > 2) {
+        gliding = false;
+        glide = 0;
+        settleSoon();
+        return;
+      }
+      current += (goal - current) * (1 - Math.pow(0.9, dt * 60));
+      if (Math.abs(goal - current) < 0.5) current = goal;
+      writeScroll(current);
+      if (current === goal) {
+        gliding = false;
+        glide = 0;
+        settleSoon();
+        return;
+      }
+      glide = requestAnimationFrame(step);
+    };
+
+    const glideTo = value => {
+      goal = Math.min(Math.max(value, 0), maxScroll());
+      if (motion.matches) {
+        writeScroll(goal);
+        return;
+      }
+      if (gliding) return;
+      gliding = true;
+      current = readScroll();
+      written = current;
+      last = performance.now();
+      glide = requestAnimationFrame(step);
+    };
+
+    const settle = () => {
+      rest = 0;
+      if (!settingsRef.current?.snap || gliding || pressed || !points.length) return;
+      const now = readScroll();
+      const nearest = points.reduce((best, point) => (Math.abs(point - now) < Math.abs(best - now) ? point : best));
+      const gap = Math.abs(nearest - now);
+      if (gap > 1 && gap < reach) glideTo(nearest);
+    };
+
+    const settleSoon = () => {
+      window.clearTimeout(rest);
+      rest = window.setTimeout(settle, 140);
+    };
+
+    const onScroll = () => {
+      schedule();
+      if (!gliding) settleSoon();
+    };
+
+    const onWheel = event => {
+      if (!settingsRef.current?.smoothScroll || motion.matches || event.defaultPrevented || event.ctrlKey) return;
+      if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      const page = windowed ? window.innerHeight : root.clientHeight;
+      const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? page : 1);
+      if (!delta || scrollsInside(event.target, windowed ? document.body : root, delta)) return;
+      const base = gliding ? goal : readScroll();
+      if ((delta < 0 && base <= 0) || (delta > 0 && base >= maxScroll() - 0.5)) return;
+      event.preventDefault();
+      window.clearTimeout(rest);
+      glideTo(base + delta);
+    };
+
+    const onPress = () => {
+      pressed = true;
+      window.clearTimeout(rest);
+    };
+
+    const onRelease = () => {
+      if (!pressed) return;
+      pressed = false;
+      settleSoon();
+    };
+
+    const observer = new ResizeObserver(schedule);
+    observer.observe(root);
+    observer.observe(inner);
+    target.addEventListener('scroll', onScroll, { passive: true });
+    target.addEventListener('wheel', onWheel, { passive: false });
+    target.addEventListener('pointerdown', onPress, { passive: true });
+    window.addEventListener('pointerup', onRelease, { passive: true });
+    window.addEventListener('pointercancel', onRelease, { passive: true });
+    window.addEventListener('resize', schedule);
+    scheduleRef.current = schedule;
+    update();
 
     return () => {
-      cardsRef.current = [];
-      offsetsRef.current = [];
-      endOffsetRef.current = 0;
-      stackCompletedRef.current = false;
+      cancelAnimationFrame(frame);
+      cancelAnimationFrame(glide);
+      window.clearTimeout(rest);
+      observer.disconnect();
+      target.removeEventListener('scroll', onScroll);
+      target.removeEventListener('wheel', onWheel);
+      target.removeEventListener('pointerdown', onPress);
+      window.removeEventListener('pointerup', onRelease);
+      window.removeEventListener('pointercancel', onRelease);
+      window.removeEventListener('resize', schedule);
+      scheduleRef.current = null;
     };
-  }, [
-    itemDistance,
-    useWindowScroll,
-    onStackComplete,
-    recalc
-  ]);
-
-  useLayoutEffect(() => {
-    lastScrollYRef.current = -1;
-    apply();
-  }, [active, apply]);
+  }, [useWindowScroll]);
 
   return (
-    <div className={`scroll-stack-scroller ${className}`.trim()} ref={scrollerRef}>
-      <div className="scroll-stack-inner">
-        {children}
-        <div className="scroll-stack-end" />
+    <div
+      ref={rootRef}
+      className={`scroll-stack ${useWindowScroll ? 'scroll-stack--window' : 'scroll-stack--contained'} ${className}`.trim()}
+    >
+      <div ref={innerRef} className="scroll-stack__inner">
+        {items.map((child, index) => {
+          const gap = itemDistance - (items.length - index) * itemStackDistance;
+          return (
+            <Fragment key={isValidElement(child) ? (child.key ?? index) : index}>
+              {index > 0 && (
+                <div aria-hidden="true" style={{ height: Math.max(0, gap), marginTop: Math.min(0, gap) }} />
+              )}
+              <div
+                data-stack-slot=""
+                className="scroll-stack__slot"
+                style={{
+                  top: 0,
+                  marginBottom: (items.length - 1 - index) * itemStackDistance,
+                  zIndex: index + 1
+                }}
+              >
+                {child}
+              </div>
+            </Fragment>
+          );
+        })}
+        <div ref={endRef} className="scroll-stack__end" aria-hidden="true" />
       </div>
     </div>
   );

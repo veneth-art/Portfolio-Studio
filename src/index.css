@@ -1576,33 +1576,51 @@ select {
   pointer-events: none;
   z-index: 2;
   opacity: 0.5;
-  background: linear-gradient(
-    120deg,
-    transparent 0%,
-    color-mix(in srgb, var(--accent) 10%, #fff) 45%,
-    transparent 75%
-  );
+  background: linear-gradient(120deg,
+      transparent 0%,
+      color-mix(in srgb, var(--accent) 10%, #fff) 45%,
+      transparent 75%);
   transform: translateX(-120%);
   animation: proj-shimmer 5s linear infinite;
 }
 
 @keyframes proj-card-glow {
-  0%, 100% {
+
+  0%,
+  100% {
     box-shadow: var(--sh2), 0 0 30px color-mix(in srgb, var(--accent) 18%, transparent);
   }
+
   50% {
     box-shadow: var(--sh2), 0 0 40px color-mix(in srgb, var(--accent) 28%, transparent);
   }
 }
 
 @keyframes proj-ring-pulse {
-  0%, 100% { opacity: 0.55; box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 20%, #fff); transform: scale(1); }
-  50% { opacity: 0.75; box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 30%, #fff); transform: scale(1.004); }
+
+  0%,
+  100% {
+    opacity: 0.55;
+    box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 20%, #fff);
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.75;
+    box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 30%, #fff);
+    transform: scale(1.004);
+  }
 }
 
 @keyframes proj-shimmer {
-  0% { transform: translateX(-120%); }
-  40%, 100% { transform: translateX(140%); }
+  0% {
+    transform: translateX(-120%);
+  }
+
+  40%,
+  100% {
+    transform: translateX(140%);
+  }
 }
 
 .proj-img-col {
@@ -4764,10 +4782,15 @@ body,
 }
 
 .projects-scroll-stack .scroll-stack-card {
+  /* single source of truth for the card's inner gutter */
+  --card-pad: clamp(24px, 3.4vw, 40px);
+  /* clearance between the header row and the preview panel */
+  --panel-gap: 44px;
   display: flex;
   flex-direction: column;
-  height: clamp(340px, 44vh, 430px);
-  padding: clamp(24px, 3.4vw, 40px);
+  /* min height keeps the tallest copy (4 desc lines + 2 chip rows) inside the card */
+  height: clamp(392px, 44vh, 430px);
+  padding: var(--card-pad);
   border: 1px solid color-mix(in srgb, var(--project-accent, #8b5a2b) 46%, rgba(255, 255, 255, 0.18));
   border-radius: 26px;
   background-color: #14100b;
@@ -4786,11 +4809,11 @@ body,
 .projects-scroll-stack .scroll-stack-card::after {
   content: "";
   position: absolute;
-  top: clamp(58px, 5.8vw, 72px);
-  right: clamp(20px, 3vw, 32px);
-  bottom: clamp(20px, 3vw, 30px);
+  top: calc(var(--card-pad) + var(--panel-gap));
+  right: var(--card-pad);
+  bottom: var(--card-pad);
   z-index: 0;
-  width: min(50%, 452px);
+  width: min(46%, 452px);
   background-image: var(--project-thumb, none);
   background-repeat: no-repeat;
   background-position: var(--project-thumb-pos, center);
@@ -4828,8 +4851,8 @@ body,
   display: flex;
   flex: 1;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 18px;
+  justify-content: flex-start;
+  gap: 26px;
 }
 
 .project-stack-meta {
@@ -4868,6 +4891,12 @@ body,
   border-color: rgba(255, 255, 255, 0.38);
 }
 
+.project-stack-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
 .project-stack-title {
   margin: 0;
   color: #fffaf0;
@@ -4880,7 +4909,7 @@ body,
 
 .project-stack-sub {
   margin: 8px 0 0;
-  color: rgba(255, 250, 240, 0.66);
+  color: rgba(252, 252, 244, 0.695);
   font-size: clamp(10px, 0.9vw, 11px);
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -4892,7 +4921,7 @@ body,
   max-width: 60ch;
   margin: 12px 0 0;
   overflow: hidden;
-  color: rgba(255, 250, 240, 0.82);
+  color: rgba(199, 199, 199, 0.699);
   font-size: clamp(13px, 1.05vw, 15px);
   line-height: 1.6;
   -webkit-box-orient: vertical;
@@ -4903,8 +4932,9 @@ body,
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 16px 0 0;
-  padding: 0;
+  margin: 0;
+  margin-top: auto;
+  padding: 16px 0 0;
   list-style: none;
 }
 
@@ -4920,7 +4950,7 @@ body,
   text-transform: uppercase;
 }
 
-@media (min-width: 901px) {
+@media (min-width: 701px) {
   .projects-scroll-stack .project-stack-body {
     max-width: min(46%, 430px);
   }
@@ -4932,7 +4962,14 @@ body,
 
 @media (max-width: 900px) {
   .projects-scroll-stack .scroll-stack-card {
-    height: clamp(320px, 46vh, 400px);
+    height: clamp(408px, 46vh, 430px);
+  }
+}
+
+/* narrow cards need one more description line before the clamp kicks in */
+@media (min-width: 701px) and (max-width: 900px) {
+  .projects-scroll-stack .project-stack-desc {
+    -webkit-line-clamp: 5;
   }
 }
 
@@ -4946,6 +4983,16 @@ body,
   .projects-scroll-stack .project-stack-content {
     justify-content: flex-start;
     gap: 14px;
+  }
+
+  /* the copy stacks from the top so it clears the footer thumb band */
+  .projects-scroll-stack .project-stack-body {
+    flex: 0 0 auto;
+    max-width: none;
+  }
+
+  .projects-scroll-stack .project-stack-feats {
+    margin-top: 0;
   }
 
   .projects-scroll-stack .scroll-stack-card::after {

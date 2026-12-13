@@ -159,7 +159,7 @@ const PROJECTS: Project[] = [
     thumb: "/images/projects/rhymer-corp.jpg",
     thumbPos: "left center",
     accent: "#4a90d9",
-    description: "Designed and developed a modern, responsive website for a real estate company to showcase Land, Projects, and Investments — focused on building trust, generating qualified leads, and providing a premium browsing experience.",
+    description: "A responsive real estate website showcasing land, projects, and investments — built to establish trust, generate qualified leads, and deliver a premium browsing experience.",
     features: [
       "Premium UI/UX Design",
       "Property & Investment Showcase",
@@ -195,7 +195,7 @@ const PROJECTS: Project[] = [
     embedUrl: "https://www.behance.net/embed/project/252775565?ilo0=1",
     thumb: "/images/projects/rhymer-corp Business card.jpg",
     accent: "#5c9ea4",
-    description: "Premium corporate identity system for Rhymer Corp — a minimal business card design built around refined typography, generous whitespace, and a carefully curated neutral color palette to communicate trust, professionalism, and timeless elegance.",
+    description: "Premium corporate identity for Rhymer Corp — a minimal business card built on refined typography, generous whitespace, and a curated neutral palette that communicates trust and timeless elegance.",
     features: [
       "Corporate identity system",
       "Luxury minimal business card",
@@ -215,8 +215,8 @@ const PROJECTS: Project[] = [
     accent: "#e8870b",
     description: "Designed and developed a premium website for TAMT Travels — a trusted travel and transportation company established in 1967, offering cars, vans, and buses for everyday travel and unforgettable group journeys.",
     features: [
-      "Fleet Showcase · Cars, Vans & Buses",
-      "Booking & Quote Enquiry Flow",
+      "Cars, Vans & Buses",
+      "Booking & Quote Enquiry",
       "Services & Travel Gallery",
       "Fully Responsive Design",
     ],

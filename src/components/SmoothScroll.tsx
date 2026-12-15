@@ -13,25 +13,22 @@ export default function SmoothScroll({ children, scrollLock }: SmoothScrollProps
   useEffect(() => {
     if (scrollLock) return;
 
-    const timer = setTimeout(() => {
-      const lenis = new Lenis({
-        duration: 1.2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true,
-        wheelMultiplier: 1,
-        touchMultiplier: 2,
-      });
-      lenisRef.current = lenis;
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 2,
+    });
+    lenisRef.current = lenis;
 
-      function raf(time: number) {
-        lenis.raf(time);
-        rafRef.current = requestAnimationFrame(raf);
-      }
+    function raf(time: number) {
+      lenis.raf(time);
       rafRef.current = requestAnimationFrame(raf);
-    }, 0);
+    }
+    rafRef.current = requestAnimationFrame(raf);
 
     return () => {
-      clearTimeout(timer);
       if (rafRef.current) {
         cancelAnimationFrame(rafRef.current);
         rafRef.current = null;

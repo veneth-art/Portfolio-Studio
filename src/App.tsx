@@ -354,17 +354,27 @@ function Cursor() {
 
     const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
+    let ticking = false;
+
     const tick = () => {
       rx = lerp(rx, mx, 0.12);
       ry = lerp(ry, my, 0.12);
       if (ringRef.current) {
         ringRef.current.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
       }
-      raf = requestAnimationFrame(tick);
+      const settled = Math.abs(rx - mx) < 0.5 && Math.abs(ry - my) < 0.5;
+      if (!settled) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        ticking = false;
+      }
     };
 
     window.addEventListener("mousemove", onMove, { passive: true });
-    raf = requestAnimationFrame(tick);
+    if (!ticking) {
+      ticking = true;
+      raf = requestAnimationFrame(tick);
+    }
 
     const interactives = "a, button, input, select, textarea, [role=button], .clickable";
     const onOver = () => {
@@ -895,7 +905,7 @@ export default function App() {
   const [previewProj, setPreviewProj] = useState<Project | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [heroLoaded, setHeroLoaded] = useState(false);
+  const [heroLoaded, setHeroLoaded] = useState(true);
   const [pageTransition, setPageTransition] = useState(false);
   useScrollLock(menuOpen);
 
@@ -903,13 +913,6 @@ export default function App() {
     const fn = () => setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", fn, { passive: true });
     return () => window.removeEventListener("scroll", fn);
-  }, []);
-
-
-
-  useEffect(() => {
-    const timer = setTimeout(() => setHeroLoaded(true), 100);
-    return () => clearTimeout(timer);
   }, []);
 
   const scrollTo = useCallback((id: string) => {

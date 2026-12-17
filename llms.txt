@@ -1,0 +1,39 @@
+# Veneth Studio
+
+> A freelance UI/UX design and no-code development studio based in Tamil Nadu, India, crafting premium digital experiences that convert.
+
+## Docs
+
+- [Website Design & Development](https://veneth-studio.pages.dev/#services) — Modern, responsive, high-performance websites built around your brand.
+- [Business Website](https://veneth-studio.pages.dev/#services) — Professional websites that help businesses establish credibility and generate enquiries.
+- [CMS Dashboard Website](https://veneth-studio.pages.dev/#services) — Admin dashboards and content management systems for easy updates.
+- [E-Commerce Websites](https://veneth-studio.pages.dev/#services) — Modern online stores for a smooth shopping experience.
+- [Portfolio Websites](https://veneth-studio.pages.dev/#services) — Personal and professional portfolios showcasing your work and achievements.
+
+## Projects
+
+- [MS Furniture](https://msfurniture.base44.app/) — Steel & wooden furniture manufacturer, Tirunelveli.
+- [Rhymer Corp](https://rhymer-corp.web.app/) — Real estate website, web design.
+- [KARMA by Sapna](https://www.behance.net/gallery/251127317/KARMA-by-Sapna-Business-Card-Design) — Business card design, branding.
+- [Rhymer Corp Business Card](https://www.behance.net/gallery/252775565/Rhymer-Corp-Corporate-Business-Card-Identity-Design) — Corporate identity, business card design.
+- [TAMT Travels](https://tamt-travel.base44.app/) — Travel & transport website, established 1967.
+
+## About
+
+- [About Me](https://veneth-studio.pages.dev/#about) — Veneth ChandraKumar, UI/UX designer from Trichy, Tamil Nadu.
+- [Contact](https://veneth-studio.pages.dev/#contact) — Get in touch for projects and enquiries.
+
+## Key Facts
+
+- Founded by Veneth ChandraKumar
+- Based in Trichy, Tamil Nadu, India
+- Services: UI/UX design, no-code development, business websites, e-commerce, CMS dashboards, portfolio websites, brand identity
+- Toolkit: Figma, Framer, Webflow, Wix Studio, AI-assisted workflows
+- Industries served: Real estate, e-commerce, travel, healthcare, hospitality, lifestyle, education, retail
+
+## Contact
+
+- Email: venethck34@gmail.com
+- WhatsApp: https://wa.me/919092081231
+- Instagram: https://www.instagram.com/veneth.studio/
+- Behance: https://www.behance.net/veneth_studio

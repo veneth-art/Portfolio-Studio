@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Generative Engine Optimization (GEO)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Generative Engine Optimization makes your brand visible in AI-generated search responses. Platforms like ChatGPT Search, Google AI Overviews, Perplexity, and Microsoft Copilot create answers from content that's authoritative and trustworthy. GEO is building and structuring that content so your business is cited in those answers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does GEO differ from traditional SEO?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Traditional SEO is primarily focused on ranking your pages higher on a results page. In AI-driven search, there's no results page, and the AI answers the question directly. GEO builds on your existing SEO foundation but adds layers of authority and structure, including schema markup, entity disambiguation, citation signal audits, and natural language content optimization."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is an entity and why does it matter for GEO?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An entity is a clearly defined, uniquely identifiable thing, like your business. AI systems build a picture of your entity from your website, Google Business Profile, industry directories, reviews, mentions, and structured data. When those signals are consistent and healthy, AI is more likely to include your business in relevant answers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which AI search platforms does GEO target?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our GEO strategies improve visibility across Google AI Overviews, ChatGPT Search, Perplexity AI, Microsoft Copilot, and Meta AI. Each platform has its own algorithm, but they share common signals: content authority, structured data, entity consistency, and topical relevance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can GEO benefit local businesses?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Local businesses may benefit most from GEO. When someone asks an AI 'Who is the best HVAC company in Lake Charles?' the AI produces a direct recommendation. Local businesses with strong, consistent entity signals and authoritative content can directly compete with larger brands in the channels where customers are asking questions."
+      }
+    }
+  ]
+}

@@ -1,23 +1,27 @@
 # Veneth Studio
 
-Veneth ChandraKumar is a UI/UX Designer and No-Code Developer based in Trichy, Tamil Nadu, building premium websites and digital experiences for businesses.
+> Veneth ChandraKumar is a UI/UX Designer and No-Code Developer based in Trichy, Tamil Nadu, building premium websites and digital experiences for businesses.
 
-## Key Pages
+## Docs
 
-- [Home](/): Veneth Studio homepage showcasing services, projects, and client testimonials.
-- [Services](/#services): Website design & development, business websites, CMS dashboards, e-commerce sites, and portfolio websites.
-- [Projects](/#projects): Featured work including GSSS & Co, Rhymer Corp, KARMA by Sapna, TAMT Travels, and more.
-- [Reviews](/#reviews): Client testimonials and feedback.
-- [Contact](/#contact): Contact form, email, WhatsApp, and Instagram links.
+- [Home](https://veneth-studio.pages.dev/) — Veneth Studio homepage showcasing services, projects, and client testimonials.
+- [Services](https://veneth-studio.pages.dev/#services) — Website design & development, business websites, CMS dashboards, e-commerce sites, and portfolio websites.
+- [Projects](https://veneth-studio.pages.dev/#projects) — Featured work including GSSS & Co, Rhymer Corp, KARMA by Sapna, TAMT Travels, and more.
+- [Reviews](https://veneth-studio.pages.dev/#reviews) — Client testimonials and feedback.
+- [Contact](https://veneth-studio.pages.dev/#contact) — Contact form, email, WhatsApp, and Instagram links.
 
-## Resources
+## Key Facts
 
-- [Sitemap](/sitemap.xml): XML sitemap of all pages on the site.
-- [Robots](/robots.txt): Crawler directives for search engines.
+- Founded by Veneth ChandraKumar
+- Based in Trichy, Tamil Nadu, India
+- Services: UI/UX design, no-code development, business websites, e-commerce, CMS dashboards, portfolio websites, brand identity
+- Toolkit: Figma, Framer, Webflow, Wix Studio, AI-assisted workflows
+- Industries served: Real estate, e-commerce, travel, healthcare, hospitality, lifestyle, education, retail
 
 ## Contact
 
+- Website: https://veneth-studio.pages.dev/
 - Email: venethck34@gmail.com
 - WhatsApp: +91 90920 81231
-- Instagram: @veneth.studio
-- Behance: veneth_studio
+- Instagram: https://www.instagram.com/veneth.studio/
+- Behance: https://www.behance.net/veneth_studio

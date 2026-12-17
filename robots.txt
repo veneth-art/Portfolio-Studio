@@ -1,17 +1,42 @@
+# Robots.txt for Veneth Studio
+# AI crawler access policy: open to search-tier bots, blocked from training-tier bots
+
 User-agent: *
 Allow: /
-Disallow: /api/
 
+# Sitemap
 Sitemap: https://venethstudio.com/sitemap.xml
 
-# SEOpeck: AI crawler rules, set with seopeck.com/tool/ai-crawler-checker on 2026-12-15
-# SEOpeck: these AI crawlers may not use the site
+# AI Search bots — keep open so the site can be cited in AI answers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+# Training-tier bots — opt out of training while staying open to AI search
 User-agent: GPTBot
-User-agent: ClaudeBot
-User-agent: Google-Extended
-User-agent: Applebot-Extended
-User-agent: Meta-ExternalAgent
-User-agent: CCBot
-User-agent: Bytespider
-User-agent: Amazonbot
 Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+# Content signals for AI platforms (IETF draft contentsignals)
+Content-Signal: ai-train=no, search=yes, ai-retrieval=yes
+
+# Disallow non-public paths
+Disallow: /api/
+Disallow: /private/
+Disallow: /tmp/

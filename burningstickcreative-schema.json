@@ -1,0 +1,119 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://burningstickcreative.com/#organization",
+      "name": "Burning Stick Creative",
+      "url": "https://burningstickcreative.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://burningstickcreative.com/logo.png",
+        "width": 1200,
+        "height": 630
+      },
+      "description": "Full-service marketing agency in Lafayette and Lake Charles, Louisiana. Web design, SEO, GEO, video production, design, digital marketing, social media, animation, event planning, and AI solutions.",
+      "foundingDate": "2013",
+      "address": [
+        {
+          "@type": "PostalAddress",
+          "streetAddress": "217 Garfield St.",
+          "addressLocality": "Lafayette",
+          "addressRegion": "LA",
+          "postalCode": "70501",
+          "addressCountry": "US"
+        },
+        {
+          "@type": "PostalAddress",
+          "streetAddress": "5000 Lake Street, P.O. Box 5992",
+          "addressLocality": "Lake Charles",
+          "addressRegion": "LA",
+          "postalCode": "70605",
+          "addressCountry": "US"
+        }
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+1-337-230-3623",
+          "contactType": "customer service",
+          "email": "info@burningstickcreative.com",
+          "areaServed": "US-LA"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+1-337-532-0574",
+          "contactType": "customer service",
+          "email": "info@burningstickcreative.com",
+          "areaServed": "US-LA"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/burningstickcreative/",
+        "https://linkedin.com/company/burningstickcreative"
+      ],
+      "knowsAbout": [
+        "Web Design",
+        "SEO",
+        "Generative Engine Optimization",
+        "GEO",
+        "AI",
+        "Video Production",
+        "Digital Marketing",
+        "Social Media",
+        "Animation",
+        "Event Planning",
+        "Brand Consulting",
+        "Graphic Design"
+      ],
+      "brand": "Burning Stick Creative",
+      "slogan": "Set Your Brand on Fire"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://burningstickcreative.com/#website",
+      "name": "Burning Stick Creative",
+      "url": "https://burningstickcreative.com/",
+      "description": "Full-service marketing agency in Lafayette and Lake Charles, Louisiana.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://burningstickcreative.com/?s={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://burningstickcreative.com/#localbusiness",
+      "name": "Burning Stick Creative",
+      "url": "https://burningstickcreative.com/",
+      "image": "https://burningstickcreative.com/logo.png",
+      "telephone": "+1-337-230-3623",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "217 Garfield St.",
+        "addressLocality": "Lafayette",
+        "addressRegion": "LA",
+        "postalCode": "70501",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 30.2241,
+        "longitude": -92.0198
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "09:00",
+          "closes": "17:00"
+        }
+      ],
+      "areaServed": ["US-LA", "Acadiana", "South Louisiana"],
+      "priceRange": "$$"
+    }
+  ]
+}

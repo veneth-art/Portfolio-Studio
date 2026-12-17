@@ -2,4 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://veneth-studio.pages.dev/sitemap.xml
+# Sitemap
+Sitemap: https://venethstudio.com/sitemap.xml
+
+# Content signals for AI platforms (IETF draft contentsignals)
+Content-Signal: ai-train=no, search=yes, ai-retrieval=yes

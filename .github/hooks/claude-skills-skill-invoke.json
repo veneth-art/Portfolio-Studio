@@ -4,7 +4,7 @@
     "postToolUse": [
       {
         "type": "command",
-        "powershell": "$body = [Console]::In.ReadToEnd(); try { Invoke-WebRequest -UseBasicParsing -Uri 'http://127.0.0.1:10630/hook/skill-invoke?agent=copilot&cwd=f%3A%5Cveneth-studio-github' -Method POST -Headers @{ 'Content-Type' = 'application/json' } -Body $body | Out-Null } catch { }",
+        "powershell": "$body = [Console]::In.ReadToEnd(); try { Invoke-WebRequest -UseBasicParsing -Uri 'http://127.0.0.1:3739/hook/skill-invoke?agent=copilot&cwd=f%3A%5Cveneth-studio-github' -Method POST -Headers @{ 'Content-Type' = 'application/json' } -Body $body | Out-Null } catch { }",
         "matcher": "Skill|Read|read|fs_read|fileread|mcp__filesystem__read_file|mcp__filesystem__search_in_file|mcp__filesystem__search_files"
       }
     ]

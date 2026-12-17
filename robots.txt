@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://venethstudio.com/sitemap.xml
+
+# SEOpeck: AI crawler rules, set with seopeck.com/tool/ai-crawler-checker on 2026-12-15
+# SEOpeck: these AI crawlers may not use the site
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Meta-ExternalAgent
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Amazonbot
+Disallow: /

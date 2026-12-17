@@ -67,3 +67,11 @@ pub.sh
 #test-deploy
 test-deploy.sh
 
+.google_tags.json
+.google_tag/*
+
+#github
+.github/workspace/*
+.github/workflows/*
+
+#

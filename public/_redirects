@@ -1,0 +1,11 @@
+# Cloudflare Pages redirects — serve static HTML files directly, then SPA fallback
+
+# Serve prerendered HTML pages directly (SEO crawlable)
+/about.html      /about.html      200
+/services.html   /services.html   200
+/projects.html   /projects.html   200
+/contact.html    /contact.html    200
+/reviews.html    /reviews.html    200
+
+# SPA fallback for client-side routes (not matching static files)
+/*               /index.html      200

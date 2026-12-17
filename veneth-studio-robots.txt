@@ -1,13 +1,11 @@
-# Robots.txt for Burning Stick Creative
+# Robots.txt for Veneth Studio
 # AI crawler access policy: open to search-tier bots so the site can be cited in AI answers
 
 User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://burningstickcreative.com/page-sitemap.xml
-Sitemap: https://burningstickcreative.com/post-sitemap.xml
-Sitemap: https://burningstickcreative.com/category-sitemap.xml
+Sitemap: https://veneth-studio.pages.dev/sitemap.xml
 
 # AI Search bots — keep open so the site can be cited in AI answers
 User-agent: OAI-SearchBot
@@ -34,3 +32,6 @@ Disallow: /
 
 User-agent: Google-Extended
 Disallow: /
+
+# Disallow non-public paths
+Disallow: /api/

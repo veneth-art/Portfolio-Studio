@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What services does Veneth Studio offer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Veneth Studio offers UI/UX design, website design and development, business websites, CMS dashboards, e-commerce websites, portfolio websites, brand identity, landing pages, and no-code development using Figma, Framer, Webflow, and Wix Studio."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is Veneth Studio located?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Veneth Studio is based in Trichy, Tamil Nadu, India, and serves clients across India and internationally."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I contact Veneth Studio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can reach Veneth Studio by email at venethck34@gmail.com, on WhatsApp at +91 90920 81231, or on Instagram at @veneth.studio."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Veneth Studio available for freelance projects?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, Veneth ChandraKumar is available for freelance UI/UX design and no-code development projects. Visit the Contact section to get started."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What platforms does Veneth Studio work with?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Veneth Studio works with Figma, Framer, Wix Studio, Webflow, and modern AI-assisted workflows for website design and no-code development."
+      }
+    }
+  ]
+}

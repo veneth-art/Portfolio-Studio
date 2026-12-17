@@ -1,11 +1,8 @@
-# Robots.txt for Veneth Studio
-# AI crawler access policy: open to search-tier bots, blocked from training-tier bots
-
 User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://venethstudio.com/sitemap.xml
+Sitemap: https://veneth-studio.pages.dev/sitemap.xml
 
 # AI Search bots — keep open so the site can be cited in AI answers
 User-agent: OAI-SearchBot
@@ -33,10 +30,8 @@ Disallow: /
 User-agent: Google-Extended
 Disallow: /
 
-# Content signals for AI platforms (IETF draft contentsignals)
-Content-Signal: ai-train=no, search=yes, ai-retrieval=yes
-
 # Disallow non-public paths
 Disallow: /api/
-Disallow: /private/
-Disallow: /tmp/
+
+# Content signals for AI platforms (IETF draft contentsignals)
+Content-Signal: ai-train=no, search=yes, ai-retrieval=yes

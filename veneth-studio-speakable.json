@@ -1,0 +1,14 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SpeakableSpecification",
+  "@id": "#speakable-veneth-studio",
+  "cssSelector": [
+    "main h1",
+    "main .hero-para",
+    "main .hero-badge",
+    "main h2[id^=\"what-is\"]",
+    "main h2[id^=\"how-can\"]",
+    "main h2[id^=\"where-is\"]",
+    "main h2[id^=\"what-services\"]"
+  ]
+}

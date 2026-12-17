@@ -1,27 +1,14 @@
 # Veneth Studio
 
-> A freelance UI/UX design and no-code development studio based in Tamil Nadu, India, crafting premium digital experiences that convert.
+> Veneth ChandraKumar is a UI/UX Designer and No-Code Developer based in Trichy, Tamil Nadu, building premium websites and digital experiences for businesses.
 
 ## Docs
 
-- [Website Design & Development](https://veneth-studio.pages.dev/#services) — Modern, responsive, high-performance websites built around your brand.
-- [Business Website](https://veneth-studio.pages.dev/#services) — Professional websites that help businesses establish credibility and generate enquiries.
-- [CMS Dashboard Website](https://veneth-studio.pages.dev/#services) — Admin dashboards and content management systems for easy updates.
-- [E-Commerce Websites](https://veneth-studio.pages.dev/#services) — Modern online stores for a smooth shopping experience.
-- [Portfolio Websites](https://veneth-studio.pages.dev/#services) — Personal and professional portfolios showcasing your work and achievements.
-
-## Projects
-
-- [MS Furniture](https://msfurniture.base44.app/) — Steel & wooden furniture manufacturer, Tirunelveli.
-- [Rhymer Corp](https://rhymer-corp.web.app/) — Real estate website, web design.
-- [KARMA by Sapna](https://www.behance.net/gallery/251127317/KARMA-by-Sapna-Business-Card-Design) — Business card design, branding.
-- [Rhymer Corp Business Card](https://www.behance.net/gallery/252775565/Rhymer-Corp-Corporate-Business-Card-Identity-Design) — Corporate identity, business card design.
-- [TAMT Travels](https://tamt-travel.base44.app/) — Travel & transport website, established 1967.
-
-## About
-
-- [About Me](https://veneth-studio.pages.dev/#about) — Veneth ChandraKumar, UI/UX designer from Trichy, Tamil Nadu.
-- [Contact](https://veneth-studio.pages.dev/#contact) — Get in touch for projects and enquiries.
+- [Home](https://veneth-studio.pages.dev/) — Veneth Studio homepage showcasing services, projects, and client testimonials.
+- [Services](https://veneth-studio.pages.dev/#services) — Website design & development, business websites, CMS dashboards, e-commerce sites, and portfolio websites.
+- [Projects](https://veneth-studio.pages.dev/#projects) — Featured work including GSSS & Co, Rhymer Corp, KARMA by Sapna, TAMT Travels, and more.
+- [Reviews](https://veneth-studio.pages.dev/#reviews) — Client testimonials and feedback.
+- [Contact](https://veneth-studio.pages.dev/#contact) — Contact form, email, WhatsApp, and Instagram links.
 
 ## Key Facts
 
@@ -33,7 +20,8 @@
 
 ## Contact
 
+- Website: https://veneth-studio.pages.dev/
 - Email: venethck34@gmail.com
-- WhatsApp: https://wa.me/919092081231
+- WhatsApp: +91 90920 81231
 - Instagram: https://www.instagram.com/veneth.studio/
 - Behance: https://www.behance.net/veneth_studio

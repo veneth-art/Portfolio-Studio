@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
@@ -47,23 +46,55 @@
 }
 </script>
   <link rel="stylesheet" href="/index.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-padding-top: 100px; overflow-x: hidden; height: 100%; }
+    body { background: #111009; color: #f0ebe0; font-family: 'Inter', sans-serif; font-size: clamp(14px, 1vw, 15px); line-height: 1.7; overflow-x: hidden; min-height: 100%; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+    .sec-wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+    section { padding: clamp(60px, 8vw, 100px) 0; }
+    .eyebrow { display: inline-block; font-size: clamp(10px, 0.8vw, 11px); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #d4b05a; margin-bottom: 16px; padding: 8px 20px; border: 1px solid #d4b05a; border-radius: 50px; }
+    .sec-h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 3.5vw, 48px); font-weight: 400; line-height: 1.12; color: #f0ebe0; margin-bottom: 24px; }
+    h1 { font-family: 'Playfair Display', serif; font-size: clamp(32px, 3vw, 78px); font-weight: 400; line-height: 1.0; color: #f0ebe0; margin-bottom: 24px; }
+    h2 { font-family: 'Playfair Display', serif; font-size: clamp(24px, 3vw, 40px); font-weight: 400; color: #f0ebe0; margin: 32px 0 16px; }
+    p { font-size: clamp(14px, 1vw, 15px); line-height: 1.9; color: #a89880; margin-bottom: 16px; }
+    .seo-content { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+    .seo-nav { margin-top: 32px; display: flex; gap: 24px; flex-wrap: wrap; }
+    .seo-nav a { color: #d4b05a; font-weight: 600; padding: 8px 16px; border: 1px solid #2e281f; border-radius: 8px; transition: all .25s; }
+    .seo-nav a:hover { background: #201c17; color: #f0ebe0; border-color: #d4b05a; }
+    .btn-dark { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 600; padding: 14px 28px; min-height: 48px; border-radius: 12px; background: #f0ebe0; color: #111009; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); text-decoration: none; letter-spacing: 0.02em; }
+    .btn-dark:hover { background: #d4b05a; transform: translateY(-3px); box-shadow: 0 8px 24px rgba(201, 168, 76, 0.35); }
+    .card-bg { background: #1a1612; border-radius: 20px; padding: 28px; box-shadow: 0 2px 24px rgba(0,0,0,.25); border: 1px solid #2e281f; }
+    .footer-links { margin-top: 40px; display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+    .footer-links a { color: #a89880; font-size: 14px; padding: 8px 16px; border: 1px solid #2e281f; border-radius: 8px; transition: all .25s; }
+    .footer-links a:hover { background: #201c17; color: #f0ebe0; border-color: #d4b05a; }
+    @media (max-width: 768px) { .container, .sec-wrap, .seo-content { padding: 0 20px; } section { padding: 40px 0; } }
+  </style>
 </head>
-
 <body>
-  <h1>About — Veneth Studio</h1>
-  <p>Veneth Studio is a freelance UI/UX design and no-code development studio based in Trichy, Tamil Nadu, India. We
-    craft premium digital experiences that convert, specializing in website design, landing pages, brand identity, and
-    no-code development using Figma, Framer, Webflow, Wix Studio, and modern AI-assisted workflows.</p>
-  <h2>About the Founder</h2>
-  <p>I'm Veneth ChandraKumar, a UI/UX designer from Trichy, Tamil Nadu. I started my journey with curiosity about how
-    websites are made and how design can influence the way people experience a brand online.</p>
-  <h2>Skills</h2>
-  <p>Figma, Framer, Wix Studio, Webflow, Vibe Coding, AI tools, UI/UX Design, Website Design, Brand Identity, Digital
-    Design.</p>
-  <h2>Location</h2>
-  <p>Trichy, Tamil Nadu, India. Serving clients across India and internationally.</p>
-  <p><a href="https://veneth-studio.pages.dev/#contact">Contact Veneth Studio</a> | <a
-      href="https://veneth-studio.pages.dev/">Homepage</a></p>
+  <section class="sec-wrap">
+    <span class="eyebrow">About Me</span>
+    <h1 class="sec-h2">About — Veneth Studio</h1>
+    <div class="card-bg">
+      <p>Veneth Studio is a freelance UI/UX design and no-code development studio based in Trichy, Tamil Nadu, India. We craft premium digital experiences that convert, specializing in website design, landing pages, brand identity, and no-code development using Figma, Framer, Webflow, Wix Studio, and modern AI-assisted workflows. Led by Veneth ChandraKumar, we help businesses across India and internationally establish credibility and generate enquiries through thoughtful design and clean code.</p>
+    </div>
+    <h2>About the Founder</h2>
+    <div class="card-bg">
+      <p>I'm Veneth ChandraKumar, a UI/UX designer from Trichy, Tamil Nadu. I started my journey with curiosity about how websites are made and how design can influence the way people experience a brand online.</p>
+    </div>
+    <h2>Skills</h2>
+    <div class="card-bg">
+      <p>Figma, Framer, Wix Studio, Webflow, Vibe Coding, AI tools, UI/UX Design, Website Design, Brand Identity, Digital Design.</p>
+    </div>
+    <h2>Location</h2>
+    <div class="card-bg">
+      <p>Trichy, Tamil Nadu, India. Serving clients across India and internationally.</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://veneth-studio.pages.dev/#contact" class="btn-dark">Contact Veneth Studio</a>
+      <a href="https://veneth-studio.pages.dev/">Homepage</a>
+    </div>
+  </section>
 </body>
-
 </html>

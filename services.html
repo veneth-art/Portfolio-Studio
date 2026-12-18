@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <meta content="IE=edge, chrome=1" http-equiv="X-UA-Compatible"/>
-  <meta content="nosniff" http-equiv="X-Content-Type-Options"/>
+  <meta charset="UTF-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta content="IE=edge, chrome=1" http-equiv="X-UA-Compatible" />
+  <meta content="nosniff" http-equiv="X-Content-Type-Options" />
   <title>Services | Veneth Studio — UI/UX Design & No-Code Development</title>
   <meta content="Veneth Studio offers UI/UX design, website design &amp; development, business websites, CMS dashboards, e-commerce websites, portfolio websites, brand identity, landing pages, and no-code development using Figma, Framer, Webflow, and Wix Studio in Trichy, Tamil Nadu." name="description"/>
   <meta content="UI/UX design Trichy, website development Tamil Nadu, no-code developer, Webflow designer, Framer developer, Wix Studio expert, business website, e-commerce website, CMS dashboard, portfolio website" name="keywords"/>
@@ -18,8 +18,6 @@
   <meta content="1200" property="og:image:width"/>
   <meta content="630" property="og:image:height"/>
   <meta content="Veneth Studio Services" property="og:image:alt"/>
-  <meta content="https://veneth-studio.pages.dev/og-image.png" name="twitter:image"/>
-  <meta content="Veneth Studio Services" name="twitter:image:alt"/>
   <meta content="summary_large_image" name="twitter:card"/>
   <meta content="Veneth Studio — Services | UI/UX Design &amp; No-Code Development" name="twitter:title"/>
   <script type="application/ld+json">
@@ -40,25 +38,78 @@
   }
 }
 </script>
-<link rel="stylesheet" href="/index.css"/>
+  <link rel="stylesheet" href="/index.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-padding-top: 100px; overflow-x: hidden; height: 100%; }
+    body { background: #111009; color: #f0ebe0; font-family: 'Inter', sans-serif; font-size: clamp(14px, 1vw, 15px); line-height: 1.7; overflow-x: hidden; min-height: 100%; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+    .sec-wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+    section { padding: clamp(60px, 8vw, 100px) 0; }
+    .eyebrow { display: inline-block; font-size: clamp(10px, 0.8vw, 11px); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #d4b05a; margin-bottom: 16px; padding: 8px 20px; border: 1px solid #d4b05a; border-radius: 50px; }
+    .sec-h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 3.5vw, 48px); font-weight: 400; line-height: 1.12; color: #f0ebe0; margin-bottom: 24px; }
+    h1 { font-family: 'Playfair Display', serif; font-size: clamp(32px, 3vw, 78px); font-weight: 400; line-height: 1.0; color: #f0ebe0; margin-bottom: 24px; }
+    h2 { font-family: 'Playfair Display', serif; font-size: clamp(24px, 3vw, 40px); font-weight: 400; color: #f0ebe0; margin: 32px 0 16px; }
+    p { font-size: clamp(14px, 1vw, 15px); line-height: 1.9; color: #a89880; margin-bottom: 16px; }
+    .seo-content { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+    .seo-nav { margin-top: 32px; display: flex; gap: 24px; flex-wrap: wrap; }
+    .seo-nav a { color: #d4b05a; font-weight: 600; padding: 8px 16px; border: 1px solid #2e281f; border-radius: 8px; transition: all .25s; }
+    .seo-nav a:hover { background: #201c17; color: #f0ebe0; border-color: #d4b05a; }
+    .btn-dark { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 600; padding: 14px 28px; min-height: 48px; border-radius: 12px; background: #f0ebe0; color: #111009; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); text-decoration: none; letter-spacing: 0.02em; }
+    .btn-dark:hover { background: #d4b05a; transform: translateY(-3px); box-shadow: 0 8px 24px rgba(201, 168, 76, 0.35); }
+    .card-bg { background: #1a1612; border-radius: 20px; padding: 28px; box-shadow: 0 2px 24px rgba(0,0,0,.25); border: 1px solid #2e281f; }
+    .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 32px; }
+    .service-card { background: #1a1612; border-radius: 20px; padding: 28px; box-shadow: 0 2px 24px rgba(0,0,0,.25); border: 1px solid #2e281f; transition: all .3s; }
+    .service-card:hover { border-color: #d4b05a; transform: translateY(-4px); box-shadow: 0 12px 56px rgba(0,0,0,.35); }
+    .service-card h3 { font-family: 'Playfair Display', serif; font-size: 20px; color: #f0ebe0; margin-bottom: 12px; }
+    .footer-links { margin-top: 40px; display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+    .footer-links a { color: #a89880; font-size: 14px; padding: 8px 16px; border: 1px solid #2e281f; border-radius: 8px; transition: all .25s; }
+    .footer-links a:hover { background: #201c17; color: #f0ebe0; border-color: #d4b05a; }
+    @media (max-width: 768px) { .container, .sec-wrap, .seo-content { padding: 0 20px; } section { padding: 40px 0; } }
+  </style>
 </head>
 <body>
-  <h1>Services — Veneth Studio</h1>
-  <p>Veneth Studio offers UI/UX design, website design &amp; development, business websites, CMS dashboards, e-commerce websites, portfolio websites, brand identity, landing pages, and no-code development using Figma, Framer, Webflow, and Wix Studio in Trichy, Tamil Nadu.</p>
-  <h2>Website Design &amp; Development</h2>
-  <p>Modern, responsive, and high-performance websites built around your brand.</p>
-  <h2>Business Website</h2>
-  <p>Professional websites that help businesses establish credibility and generate enquiries.</p>
-  <h2>CMS Dashboard Website</h2>
-  <p>Admin dashboards and content management systems built for easy updates.</p>
-  <h2>E-Commerce Websites</h2>
-  <p>Modern online stores designed to provide a smooth shopping experience.</p>
-  <h2>Portfolio Websites</h2>
-  <p>Personal and professional portfolios that showcase your work and achievements.</p>
-  <h2>Brand Identity</h2>
-  <p>Brand voice, visuals, and identity strategy that resonate with your audience.</p>
-  <h2>No-Code Development</h2>
-  <p>Webflow, Framer, and Wix Studio development for fast, maintainable websites.</p>
-  <p><a href="https://veneth-studio.pages.dev/#contact">Contact Veneth Studio</a> | <a href="https://veneth-studio.pages.dev/">Homepage</a></p>
+  <section class="sec-wrap">
+    <span class="eyebrow">What I Offer</span>
+    <h1 class="sec-h2">Services — Veneth Studio</h1>
+    <div class="card-bg">
+      <p>Veneth Studio offers UI/UX design, website design &amp; development, business websites, CMS dashboards, e-commerce websites, portfolio websites, brand identity, landing pages, and no-code development using Figma, Framer, Webflow, and Wix Studio in Trichy, Tamil Nadu.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card">
+        <h3>Website Design &amp; Development</h3>
+        <p>Modern, responsive, and high-performance websites built around your brand.</p>
+      </div>
+      <div class="service-card">
+        <h3>Business Website</h3>
+        <p>Professional websites that help businesses establish credibility and generate enquiries.</p>
+      </div>
+      <div class="service-card">
+        <h3>CMS Dashboard Website</h3>
+        <p>Admin dashboards and content management systems built for easy updates.</p>
+      </div>
+      <div class="service-card">
+        <h3>E-Commerce Websites</h3>
+        <p>Modern online stores designed to provide a smooth shopping experience.</p>
+      </div>
+      <div class="service-card">
+        <h3>Portfolio Websites</h3>
+        <p>Personal and professional portfolios that showcase your work and achievements.</p>
+      </div>
+      <div class="service-card">
+        <h3>Brand Identity</h3>
+        <p>Brand voice, visuals, and identity strategy that resonate with your audience.</p>
+      </div>
+      <div class="service-card">
+        <h3>No-Code Development</h3>
+        <p>Webflow, Framer, and Wix Studio development for fast, maintainable websites.</p>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="https://veneth-studio.pages.dev/#contact" class="btn-dark">Contact Veneth Studio</a>
+      <a href="https://veneth-studio.pages.dev/">Homepage</a>
+    </div>
+  </section>
 </body>
 </html>

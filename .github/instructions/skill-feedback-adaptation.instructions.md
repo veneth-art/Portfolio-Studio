@@ -5,7 +5,7 @@ applyTo:
   - **/.claude/learning/skill-feedback.jsonl
   - **/.claude/learning/task-skill-proposals.json
   - **/.claude/learning/**
-deployedAt: "2026-12-18T12:20:06.653Z"
+deployedAt: "2026-12-18T15:29:48.863Z"
 ---
 
 # skill-feedback-adaptation

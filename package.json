@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "postbuild": "node -e \"require('fs').copyFileSync('dist/public/index.html','dist/index.html')\"",
     "preview": "vite preview"
   },
   "dependencies": {

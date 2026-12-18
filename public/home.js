@@ -29,13 +29,12 @@
         row.classList.remove('open');
         hdr.setAttribute('aria-expanded', 'false');
         if (tog) tog.textContent = '+';
+        if (body) body.style.maxHeight = '';
       } else {
         row.classList.add('open');
         hdr.setAttribute('aria-expanded', 'true');
         if (tog) tog.textContent = '\u2212';
         if (body) {
-          // let CSS max-height transition drive open; set explicit height
-          // so content is measurable if needed later
           body.style.maxHeight = body.scrollHeight + 'px';
         }
       }

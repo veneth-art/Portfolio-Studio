@@ -224,6 +224,15 @@ body.home {
 .hero-para.in,
 .hero-btns.in,
 .hero-stats.in { opacity: 1; transform: translateY(0); }
+/* ensure hero content is visible even if JS entrance class is missing */
+body.home .hero-badge,
+body.home .hero-h1,
+body.home .hero-para,
+body.home .hero-btns,
+body.home .hero-stats,
+body.home .hero-right {
+  opacity: 1 !important; transform: none !important;
+}
 .hero-right {
   opacity: 0; transform: translateY(24px) scale(0.98);
   transition: opacity 0.85s ease, transform 0.85s ease;
@@ -408,9 +417,9 @@ body.home {
 .project-stack-card::before {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 26%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 26%),
     linear-gradient(0deg, rgba(8, 6, 4, 0.42) 0%, transparent 46%),
-    radial-gradient(120% 120% at 100% 0%, rgba(255, 255, 255, 0.05), transparent 58%);
+    radial-gradient(120% 120% at 100% 0%, rgba(0, 0, 0, 0.25), transparent 58%);
 }
 .project-stack-content {
   position: relative; z-index: 1; display: flex; flex: 1;
@@ -514,8 +523,26 @@ body.home {
   position: relative; border-radius: 32px; overflow: hidden;
   border: 1px solid var(--border); box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
   background: var(--card-bg);
+  transition: border-color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
 }
-.pc-tile img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.pc-tile:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.55);
+}
+.pc-tile::after {
+  content: ''; position: absolute; inset: 0; border-radius: 32px;
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, var(--accent) 0%, transparent 60%);
+  mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  pointer-events: none; opacity: 0; transition: opacity 0.4s ease;
+}
+.pc-tile:hover::after { opacity: 0.6; }
+.pc-tile img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform 0.6s ease; }
+.pc-tile:hover img { transform: scale(1.03); }
 .pc-shade {
   position: absolute; inset: 0;
   background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 100%);
@@ -673,8 +700,11 @@ body.home {
 .ds-btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
 .ds-form-status { grid-column: 1 / -1; font-size: 14px; line-height: 1.5; min-height: 22px; }
 .ds-contact-success {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px 0;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 16px; padding: 24px 0;
+  text-align: right;
 }
+.ds-contact-success h3, .ds-contact-success p { text-align: right; }
+.ds-contact-success .ds-btn-primary { justify-self: end; }
 .ds-contact-success h3 {
   font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 500; color: var(--text-primary);
 }

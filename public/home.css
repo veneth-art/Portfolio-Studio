@@ -785,6 +785,10 @@ body.home .hero-right {
   margin: 0 auto;
 }
 
+.projects-scroll-stack .scroll-stack__inner {
+  position: relative;
+}
+
 .projects-scroll-stack .project-slot {
   position: sticky;
   top: 110px;
@@ -810,6 +814,19 @@ body.home .hero-right {
     0 26px 60px -28px rgba(0, 0, 0, 0.72);
   overflow: hidden;
   isolation: isolate;
+  transform-origin: 50% 0;
+  will-change: transform;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.project-stack-card .scroll-stack-card__shade {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #000;
+  opacity: var(--scroll-stack-dim, 0);
+  pointer-events: none;
 }
 
 .project-stack-card::after {

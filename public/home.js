@@ -313,4 +313,175 @@
     }, { threshold: 0.25 });
     io.observe(root);
   })();
+
+  // ── projects scroll stack: sticky deck, scale/tilt/rotate, blur + dim ──
+  // Port of src/components/ScrollStack.tsx using the project card settings
+  // from src/App.tsx. The current static markup stays as-is; this upgrades
+  // #project-stack into the same structure the React component renders.
+  (function projectScrollStack() {
+    var stack = d.getElementById('project-stack');
+    if (!stack) return;
+    var slots = Array.prototype.slice.call(stack.children).filter(function (el) {
+      return el.classList && el.classList.contains('project-slot');
+    });
+    if (!slots.length) return;
+
+    var settings = {
+      itemDistance: 100,
+      itemStackDistance: 30,
+      stackPosition: '18%',
+      itemScale: 0.04,
+      baseScale: 0.9,
+      dimAmount: 0.45,
+      blurAmount: 2,
+      tiltAmount: 2,
+      rotationAmount: 0.6,
+      holdDistance: 220
+    };
+
+    // Build the ScrollStack DOM: inner wrapper, spacing between slots,
+    // trailing hold area, and the per-card dim shade.
+    var inner = d.createElement('div');
+    inner.className = 'scroll-stack__inner';
+    stack.classList.add('scroll-stack', 'scroll-stack--window');
+    stack.insertBefore(inner, slots[0]);
+    slots.forEach(function (slot, index) {
+      var gap = settings.itemDistance - (slots.length - index) * settings.itemStackDistance;
+      if (index > 0) {
+        var spacer = d.createElement('div');
+        spacer.setAttribute('aria-hidden', 'true');
+        spacer.style.height = Math.max(0, gap) + 'px';
+        spacer.style.marginTop = Math.min(0, gap) + 'px';
+        inner.appendChild(spacer);
+      }
+      slot.setAttribute('data-stack-slot', '');
+      slot.classList.add('scroll-stack__slot');
+      slot.style.zIndex = String(index + 1);
+      slot.style.marginBottom = (slots.length - 1 - index) * settings.itemStackDistance + 'px';
+      inner.appendChild(slot);
+      var card = slot.firstElementChild;
+      if (card && !card.querySelector('.scroll-stack-card__shade')) {
+        var shade = d.createElement('span');
+        shade.className = 'scroll-stack-card__shade';
+        shade.setAttribute('aria-hidden', 'true');
+        card.appendChild(shade);
+      }
+    });
+    var end = d.createElement('div');
+    end.className = 'scroll-stack__end';
+    end.setAttribute('aria-hidden', 'true');
+    inner.appendChild(end);
+
+    function resolveOffset(value, size) {
+      if (typeof value === 'number') return value;
+      var text = String(value).trim();
+      if (text.charAt(text.length - 1) === '%') return (parseFloat(text) / 100) * size;
+      return parseFloat(text) || 0;
+    }
+
+    var cache = new Map();
+    var frame = 0;
+    var entries = [];
+    var measured = '';
+    var points = [];
+
+    function write(key, value, apply) {
+      if (cache.get(key) === value) return false;
+      cache.set(key, value);
+      apply(value);
+      return true;
+    }
+
+    // Sticky offsets leak into getBoundingClientRect, so flow positions are
+    // sampled once per layout with stickiness lifted for that same frame.
+    function measure(stackTop, offset) {
+      var saved = slots.map(function (slot) { return [slot.style.position, slot.style.top]; });
+      slots.forEach(function (slot) { slot.style.position = 'static'; });
+      var scroll = window.scrollY;
+      entries = slots.map(function (slot, i) {
+        var top = slot.getBoundingClientRect().top + scroll;
+        return top - stackTop - i * offset;
+      });
+      saved.forEach(function (state, i) {
+        slots[i].style.position = state[0];
+        slots[i].style.top = state[1];
+      });
+      measured = slots.map(function (slot) { return slot.offsetHeight; }).join('|');
+    }
+
+    function update() {
+      frame = 0;
+      var viewHeight = window.innerHeight;
+      var stackTop = resolveOffset(settings.stackPosition, viewHeight);
+      var offset = settings.itemStackDistance;
+      var heights = slots.map(function (slot) { return slot.offsetHeight; });
+      var moved = write('endHeight', settings.holdDistance, function (value) {
+        end.style.height = value + 'px';
+      });
+
+      slots.forEach(function (slot, i) {
+        var pin = Math.round(stackTop + i * offset) + 'px';
+        write('pinTop' + i, pin, function (value) { slot.style.top = value; });
+        slot.style.position = 'sticky';
+      });
+
+      var scrollY = window.scrollY;
+      var signature = heights.join('|');
+      if (signature !== measured) measure(stackTop, offset);
+      points = entries.slice();
+
+      // A card is "front" once its flow top reaches its sticky pin. Later cards
+      // slide over it, so only cards below the front card get blurred/dimmed.
+      var frontIndex = 0;
+      for (var i = 0; i < slots.length; i += 1) {
+        if (scrollY >= points[i] - 1) frontIndex = i;
+      }
+
+      // Blur/dim ramps up while the next card slides over the current one, so
+      // the card on top always stays crisp.
+      var depths = points.map(function (_, index) {
+        if (index >= frontIndex) return 0;
+        var coveredAt = points[index + 1];
+        var span = Math.max(1, heights[index] * 0.72);
+        return Math.max(0, Math.min(1, (scrollY - coveredAt) / span));
+      });
+
+      var dimStep = Math.min(Math.max(settings.dimAmount, 0), 1);
+      slots.forEach(function (slot, index) {
+        var card = slot.firstElementChild;
+        if (!card) return;
+        var depth = depths[index];
+        var lean = Math.min(depth, 1);
+        var scale = Math.max(Math.min(settings.baseScale, 1), 1 - depth * settings.itemScale);
+        var tilt = -lean * settings.tiltAmount;
+        var turn = lean * settings.rotationAmount * (index % 2 ? -1 : 1);
+        var blur = depth * settings.blurAmount;
+        var dim = 1 - Math.pow(1 - dimStep, depth);
+        var transform = depth < 0.0005 ? '' :
+          'rotateX(' + tilt.toFixed(2) + 'deg) rotate(' + turn.toFixed(2) + 'deg) scale(' + scale.toFixed(4) + ')';
+        write('transform' + index, transform, function (value) { card.style.transform = value; });
+        write('filter' + index, blur > 0.01 ? 'blur(' + blur.toFixed(2) + 'px)' : '', function (value) {
+          card.style.filter = value;
+        });
+        write('dim' + index, dim.toFixed(3), function (value) {
+          card.style.setProperty('--scroll-stack-dim', value);
+        });
+      });
+
+      if (moved) schedule();
+    }
+
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+
+    if ('ResizeObserver' in window) {
+      var observer = new ResizeObserver(schedule);
+      observer.observe(stack);
+      observer.observe(inner);
+    }
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    update();
+  })();
 })();

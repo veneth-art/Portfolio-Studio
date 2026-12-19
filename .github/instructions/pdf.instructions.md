@@ -9,7 +9,7 @@ applyTo:
   - **/pdf*.js
   - **/generate*pdf*
   - **/*pdf*generator*
-deployedAt: "2026-12-18T19:57:48.288Z"
+deployedAt: "2026-12-19T05:58:55.751Z"
 ---
 
 # pdf

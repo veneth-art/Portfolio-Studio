@@ -2148,8 +2148,8 @@ a.ds-info-card:hover .ds-icon-tile {
   }
 
   .hero-wrap {
-    grid-template-columns: 1fr;
-    padding: 0 24px;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 108px 24px 0;
     gap: 40px;
   }
 
@@ -2215,8 +2215,12 @@ a.ds-info-card:hover .ds-icon-tile {
   }
 
   .about-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 36px;
+  }
+
+  .about-grid > * {
+    min-width: 0;
   }
 
   .profile-card {
@@ -2236,10 +2240,6 @@ a.ds-info-card:hover .ds-icon-tile {
 @media (max-width: 860px) {
   .site-nav {
     padding: 16px 0;
-  }
-
-  .hero-wrap {
-    padding: 0 24px;
   }
 
   .hero-h1 {
@@ -2281,6 +2281,8 @@ a.ds-info-card:hover .ds-icon-tile {
 
   .ps-front {
     position: relative;
+    left: 0;
+    bottom: 0;
     width: 100%;
     height: auto;
     aspect-ratio: 3 / 4;
@@ -2309,7 +2311,17 @@ a.ds-info-card:hover .ds-icon-tile {
   }
 
   .hero-stats {
-    gap: 24px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 32px;
+    padding: 22px 0 0;
+  }
+
+  .hstat {
+    min-width: 0;
+    gap: 6px;
+    padding: 0;
   }
 
   .hstat-n {
@@ -2318,6 +2330,7 @@ a.ds-info-card:hover .ds-icon-tile {
 
   .hstat-l {
     font-size: 9px;
+    letter-spacing: 0.12em;
   }
 
   .services-grid {

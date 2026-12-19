@@ -1,24 +1,28 @@
 User-agent: *
+Content-Signal: ai-train=no, search=yes, ai-retrieval=yes
 Allow: /
-
-# Sitemap
-Sitemap: https://veneth-studio.pages.dev/sitemap.xml
+Disallow: /api/
 
 # AI Search bots — keep open so the site can be cited in AI answers
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /api/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /api/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /api/
 
 User-agent: Applebot
 Allow: /
+Disallow: /api/
 
 User-agent: Googlebot
 Allow: /
+Disallow: /api/
 
 # Training-tier bots — opt out of training while staying open to AI search
 User-agent: GPTBot
@@ -30,8 +34,5 @@ Disallow: /
 User-agent: Google-Extended
 Disallow: /
 
-# Disallow non-public paths
-Disallow: /api/
-
-# Content signals for AI platforms (IETF draft contentsignals)
-Content-Signal: ai-train=no, search=yes, ai-retrieval=yes
+# Sitemap
+Sitemap: https://veneth-studio.pages.dev/sitemap.xml

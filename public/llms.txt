@@ -1,22 +1,24 @@
 # Veneth Studio
 
-> Veneth ChandraKumar is a UI/UX Designer and No-Code Developer based in Trichy, Tamil Nadu, building premium websites and digital experiences for businesses.
+> Veneth Studio is a freelance UI/UX design and no-code development studio in Trichy, Tamil Nadu, India, led by Veneth ChandraKumar.
 
-## Docs
+## Pages
 
-- [Home](https://veneth-studio.pages.dev/) — Veneth Studio homepage showcasing services, projects, and client testimonials.
-- [Services](https://veneth-studio.pages.dev/#services) — Website design & development, business websites, CMS dashboards, e-commerce sites, and portfolio websites.
-- [Projects](https://veneth-studio.pages.dev/#projects) — Featured work including GSSS & Co, Rhymer Corp, KARMA by Sapna, TAMT Travels, and more.
-- [Reviews](https://veneth-studio.pages.dev/#reviews) — Client testimonials and feedback.
-- [Contact](https://veneth-studio.pages.dev/#contact) — Contact form, email, WhatsApp, and Instagram links.
+- [Home](https://veneth-studio.pages.dev/) - Overview of services, featured projects, client reviews, and contact options.
+- [Services](https://veneth-studio.pages.dev/services) - Website design & development, business websites, CMS dashboard websites, e-commerce websites, portfolio websites, brand identity, and no-code development.
+- [Projects](https://veneth-studio.pages.dev/projects) - Featured work: MS Furniture, Rhymer Corp (real estate website and business card), KARMA by Sapna, and TAMT Travels.
+- [About](https://veneth-studio.pages.dev/about) - Background of Veneth ChandraKumar and Veneth Studio.
+- [Reviews](https://veneth-studio.pages.dev/reviews) - Client testimonials from GSSS & Co, Rhymer Corp, KARMA by Sapna, and Ravanaa Events.
+- [Contact](https://veneth-studio.pages.dev/contact) - Contact form, email, WhatsApp, Instagram, Behance, LinkedIn, and Facebook.
 
 ## Key Facts
 
 - Founded by Veneth ChandraKumar
 - Based in Trichy, Tamil Nadu, India
-- Services: UI/UX design, no-code development, business websites, e-commerce, CMS dashboards, portfolio websites, brand identity
-- Toolkit: Figma, Framer, Webflow, Wix Studio, AI-assisted workflows
-- Industries served: Real estate, e-commerce, travel, healthcare, hospitality, lifestyle, education, retail
+- Services: website design & development, business websites, CMS dashboard websites, e-commerce websites, portfolio websites, brand identity, no-code development
+- Toolkit: Figma, Framer, Webflow, Wix Studio, Vibe Coding, AI-assisted workflows
+- Featured projects: MS Furniture (e-commerce furniture), Rhymer Corp (real estate website and business card), KARMA by Sapna (business card design), TAMT Travels (travel & transport website)
+- Client sectors: furniture e-commerce, real estate, travel & transport, branding, home decor, events
 
 ## Contact
 

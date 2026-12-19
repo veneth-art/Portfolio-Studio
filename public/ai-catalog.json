@@ -1,38 +1,50 @@
 {
   "name": "veneth-studio",
-  "description": "Veneth Studio - UI/UX Design and No-Code Development services portfolio.",
+  "description": "Veneth Studio - UI/UX Design and No-Code Development studio portfolio by Veneth ChandraKumar in Trichy, Tamil Nadu, India.",
   "version": "1.0.0",
-  "homepage": "https://venethstudio.com/",
-  "llms": "https://venethstudio.com/llms.txt",
+  "homepage": "https://veneth-studio.pages.dev/",
+  "llms": "https://veneth-studio.pages.dev/llms.txt",
   "resources": [
     {
       "name": "Homepage",
-      "description": "Veneth Studio homepage with services, projects, reviews, and contact.",
-      "url": "https://venethstudio.com/",
+      "description": "Veneth Studio homepage with services, featured projects, reviews, and contact.",
+      "url": "https://veneth-studio.pages.dev/",
       "type": "text/html"
     },
     {
       "name": "Services",
-      "description": "UI/UX design, website development, CMS dashboards, e-commerce, and portfolio websites.",
-      "url": "https://venethstudio.com/#services",
+      "description": "Website design & development, business websites, CMS dashboard websites, e-commerce websites, portfolio websites, brand identity, and no-code development.",
+      "url": "https://veneth-studio.pages.dev/services",
       "type": "text/html"
     },
     {
       "name": "Projects",
-      "description": "Featured project portfolio including GSSS & Co, Rhymer Corp, KARMA by Sapna, TAMT Travels.",
-      "url": "https://venethstudio.com/#projects",
+      "description": "Featured projects including MS Furniture, Rhymer Corp, KARMA by Sapna, and TAMT Travels.",
+      "url": "https://veneth-studio.pages.dev/projects",
+      "type": "text/html"
+    },
+    {
+      "name": "About",
+      "description": "About Veneth Studio and founder Veneth ChandraKumar.",
+      "url": "https://veneth-studio.pages.dev/about",
+      "type": "text/html"
+    },
+    {
+      "name": "Reviews",
+      "description": "Client testimonials and reviews for Veneth Studio.",
+      "url": "https://veneth-studio.pages.dev/reviews",
       "type": "text/html"
     },
     {
       "name": "Contact",
-      "description": "Contact form and contact details including email, WhatsApp, and Instagram.",
-      "url": "https://venethstudio.com/#contact",
+      "description": "Contact form and contact details including email, WhatsApp, Instagram, Behance, LinkedIn, and Facebook.",
+      "url": "https://veneth-studio.pages.dev/contact",
       "type": "text/html"
     },
     {
       "name": "Sitemap",
       "description": "XML sitemap listing all pages on the site.",
-      "url": "https://venethstudio.com/sitemap.xml",
+      "url": "https://veneth-studio.pages.dev/sitemap.xml",
       "type": "application/xml"
     }
   ],
@@ -40,6 +52,7 @@
     "email": "venethck34@gmail.com",
     "whatsapp": "+91 90920 81231",
     "instagram": "@veneth.studio",
+    "behance": "https://www.behance.net/veneth_studio",
     "linkedin": "https://www.linkedin.com/in/venethchandrakumar/",
     "facebook": "https://www.facebook.com/venethstudio"
   }

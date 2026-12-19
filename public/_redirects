@@ -1,11 +1,8 @@
-# Cloudflare Pages redirects — serve static HTML files directly, then SPA fallback
+# Cloudflare Pages handles clean URLs (redirecting /*.html to the
+# extensionless path) and serves 404.html automatically. Custom rules
+# were removed because the previous no-op rewrites and /* /index.html
+# SPA fallback conflicted with Pages' HTML handling.
 
-# Serve prerendered HTML pages directly (SEO crawlable)
-/about.html      /about.html      200
-/services.html   /services.html   200
-/projects.html   /projects.html   200
-/contact.html    /contact.html    200
-/reviews.html    /reviews.html    200
-
-# SPA fallback for client-side routes (not matching static files)
-/*               /index.html      200
+# Serve the Google site verification file at its exact .html URL without
+# the automatic clean-URL redirect.
+/google1f7af2ad0c67c95d.html /google1f7af2ad0c67c95d 200

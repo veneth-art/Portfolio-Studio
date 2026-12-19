@@ -9,11 +9,11 @@
   <meta content="Contact Veneth Studio for UI/UX design and no-code development projects. Email: venethck34@gmail.com, WhatsApp: +91 90920 81231, Trichy, Tamil Nadu, India." name="description"/>
   <meta content="Veneth Studio contact, hire UI/UX designer Trichy, contact Veneth ChandraKumar, WhatsApp 919092081231" name="keywords"/>
   <meta content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" name="robots"/>
-  <link href="https://veneth-studio.pages.dev/contact.html" rel="canonical"/>
+  <link href="https://veneth-studio.pages.dev/contact" rel="canonical"/>
   <meta content="Contact — Veneth Studio | Get in Touch" property="og:title"/>
   <meta content="Contact Veneth Studio for UI/UX design and no-code development projects." property="og:description"/>
   <meta content="website" property="og:type"/>
-  <meta content="https://veneth-studio.pages.dev/contact.html" property="og:url"/>
+  <meta content="https://veneth-studio.pages.dev/contact" property="og:url"/>
   <meta content="https://veneth-studio.pages.dev/og-image.png" property="og:image"/>
   <meta content="1200" property="og:image:width"/>
   <meta content="630" property="og:image:height"/>
@@ -25,8 +25,8 @@
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "@id": "https://veneth-studio.pages.dev/contact.html",
-  "url": "https://veneth-studio.pages.dev/contact.html",
+  "@id": "https://veneth-studio.pages.dev/contact",
+  "url": "https://veneth-studio.pages.dev/contact",
   "name": "Contact — Veneth Studio",
   "description": "Contact Veneth Studio for UI/UX design and no-code development projects.",
   "isPartOf": {
@@ -66,7 +66,7 @@
     "@type": "Person",
     "@id": "https://veneth-studio.pages.dev/#person",
     "name": "Veneth ChandraKumar",
-    "jobTitle": "UI/UX Designer &amp; No-Code Developer",
+    "jobTitle": "UI/UX Designer & No-Code Developer",
     "worksFor": {
       "@type": "Organization",
       "@id": "https://veneth-studio.pages.dev/#organization"
@@ -90,7 +90,7 @@
     "postalCode": "620001"
   },
   "areaServed": ["IN", "US", "UK", "AE", "SG"],
-  "serviceType": ["UI/UX Design", "Website Design", "No-Code Development", "E-commerce Website", "Brand Identity"]
+  "serviceType": ["UI/UX Design", "Website Design & Development", "Business Website", "CMS Dashboard Website", "E-Commerce Websites", "Portfolio Websites", "Brand Identity", "No-Code Development"]
 }
 </script>
   <script type="application/ld+json">
@@ -99,7 +99,7 @@
   "@type": "Person",
   "@id": "https://veneth-studio.pages.dev/#person",
   "name": "Veneth ChandraKumar",
-  "jobTitle": "UI/UX Designer &amp; No-Code Developer",
+  "jobTitle": "UI/UX Designer & No-Code Developer",
   "worksFor": {
     "@type": "Organization",
     "@id": "https://veneth-studio.pages.dev/#organization"
@@ -134,7 +134,7 @@
   },
   "openingHours": "Mo,Tu,We,Th,Fr,Sa 09:00-18:00",
   "areaServed": ["Trichy, Tamil Nadu, India", "India", "International"],
-  "serviceType": ["UI/UX Design", "Website Design", "No-Code Development", "E-commerce Website", "Brand Identity", "CMS Dashboard Website"],
+  "serviceType": ["UI/UX Design", "Website Design & Development", "Business Website", "CMS Dashboard Website", "E-Commerce Websites", "Portfolio Websites", "Brand Identity", "No-Code Development"],
   "parentOrganization": {
     "@type": "Organization",
     "@id": "https://veneth-studio.pages.dev/#organization"
@@ -153,8 +153,8 @@
     <div class="nav-scrim" id="nav-scrim" aria-hidden="true"></div>
     <nav class="nav-menu" id="nav-menu" aria-label="Main navigation">
       <span class="nav-menu-label" aria-hidden="true">Menu</span>
-      <a class="nav-item" href="/services.html">Services</a><a class="nav-item" href="/projects.html">Work</a><a class="nav-item" href="/about.html">About</a><a class="nav-item" href="/reviews.html">Reviews</a>
-      <a class="nav-cta" href="/contact.html" aria-current="page">Contact</a>
+      <a class="nav-item" href="/services">Services</a><a class="nav-item" href="/projects">Work</a><a class="nav-item" href="/about">About</a><a class="nav-item" href="/reviews">Reviews</a>
+      <a class="nav-cta" href="/contact" aria-current="page">Contact</a>
       <div class="nav-menu-foot"><a href="mailto:venethck34@gmail.com">venethck34@gmail.com</a><span>Tamil Nadu, India</span></div>
     </nav>
     <button class="burger" id="burger" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
@@ -170,11 +170,11 @@
   </div>
 </section>
 <section class="sec"><div class="sec-wrap"><div class="contact-grid">
-  <form class="cform" id="contact-form" data-reveal novalidate="">
+  <form class="cform" id="contact-form" action="/api/contact" method="post" data-reveal>
     <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" placeholder="Your name" autocomplete="name" required maxlength="100" /></div>
     <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required maxlength="254" /></div>
     <div class="field"><label for="f-phone">Phone Number</label><input id="f-phone" name="phone" type="tel" placeholder="+91 00000 00000" autocomplete="tel" maxlength="30" /></div>
-    <div class="field"><label for="f-project">Service Required</label><select id="f-project" name="project"><option value="">Select a service</option><option>Luxury Website Design</option><option>Landing Page Design</option><option>Business Website</option><option>E-commerce Website</option><option>CMS Dashboard Website</option><option>Business Card / Brand Identity</option><option>No-Code Development (Framer, Webflow, Wix)</option><option>Something else</option></select></div>
+    <div class="field"><label for="f-project">Service Required</label><select id="f-project" name="project"><option value="">Select a service</option><option value="Website Design &amp; Development">Website Design &amp; Development</option><option value="Business Website">Business Website</option><option value="CMS Dashboard Website">CMS Dashboard Website</option><option value="E-Commerce Websites">E-Commerce Websites</option><option value="Portfolio Websites">Portfolio Websites</option><option value="Brand Identity">Brand Identity</option><option value="No-Code Development">No-Code Development</option><option value="Something else">Something else</option></select></div>
     <div class="field full"><label for="f-message">Project Details</label><textarea id="f-message" name="message" placeholder="Tell me a little about your project..." required maxlength="5000"></textarea></div>
     <div class="hp" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off" /></label></div>
     <div class="cform-foot"><button class="btn-dark" type="submit">Send Inquiry <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></svg></button><p class="form-msg" id="form-msg" role="status" aria-live="polite"></p></div>
@@ -199,9 +199,9 @@
         </div>
       </div>
       <div class="ft-col"><h2 class="ft-col-title">What I Do</h2><ul class="ft-nav">
-        <li><a href="/services.html">Web Design &amp; Development</a></li><li><a href="/services.html">Business Website</a></li><li><a href="/services.html">CMS Dashboard Website</a></li><li><a href="/services.html">E-commerce</a></li><li><a href="/services.html">Portfolio Website</a></li></ul></div>
+        <li><a href="/services">Website Design &amp; Development</a></li><li><a href="/services">Business Website</a></li><li><a href="/services">CMS Dashboard Website</a></li><li><a href="/services">E-Commerce Websites</a></li><li><a href="/services">Portfolio Websites</a></li><li><a href="/services">Brand Identity</a></li><li><a href="/services">No-Code Development</a></li></ul></div>
       <div class="ft-col"><h2 class="ft-col-title">Quick Links</h2><ul class="ft-nav">
-        <li><a href="/">Home</a></li><li><a href="/projects.html">Projects</a></li><li><a href="/about.html">About</a></li><li><a href="/reviews.html">Reviews</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
+        <li><a href="/">Home</a></li><li><a href="/projects">Projects</a></li><li><a href="/about">About</a></li><li><a href="/reviews">Reviews</a></li><li><a href="/contact">Contact</a></li></ul></div>
       <div class="ft-col"><h2 class="ft-col-title">Get in Touch</h2><ul class="ft-nav">
         <li class="ft-location">Tamil Nadu, India</li><li><a href="mailto:venethck34@gmail.com">venethck34@gmail.com</a></li><li><a href="https://wa.me/919092081231" target="_blank" rel="noopener noreferrer">WhatsApp</a></li></ul></div>
     </div>

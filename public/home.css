@@ -1830,10 +1830,12 @@ body.home .hero-right {
 .ds-contact-success {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
+  justify-content: center;
   gap: 16px;
+  min-height: 545px;
   padding: 24px 0;
-  text-align: right;
+  text-align: center;
 }
 
 .ds-contact-form[hidden],
@@ -1843,11 +1845,11 @@ body.home .hero-right {
 
 .ds-contact-success h3,
 .ds-contact-success p {
-  text-align: right;
+  text-align: center;
 }
 
 .ds-contact-success .ds-btn-primary {
-  justify-self: end;
+  justify-self: center;
 }
 
 .ds-contact-success h3 {
@@ -2023,6 +2025,11 @@ a.ds-info-card:hover .ds-icon-tile {
   .ds-contact-form {
     grid-template-columns: 1fr;
     gap: 20px;
+  }
+
+  .ds-contact-success {
+    min-height: 0;
+    padding: 32px 0;
   }
 
   .ds-eyes {

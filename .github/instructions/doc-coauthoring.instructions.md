@@ -4,7 +4,7 @@ description: "Guide users through a structured workflow for co-authoring documen
 applyTo:
   - **/*.md
   - **/docs/**
-deployedAt: "2026-12-19T19:50:04.445Z"
+deployedAt: "2026-12-19T20:26:55.152Z"
 ---
 
 # doc-coauthoring

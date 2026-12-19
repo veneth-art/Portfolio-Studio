@@ -1,8 +1,23 @@
 interface Env {
   DB?: any;
+  RESEND_API_KEY?: string;
+  CONTACT_NOTIFY_TO?: string;
+  CONTACT_FROM_EMAIL?: string;
+  CONTACT_WEBHOOK_URL?: string;
+  CONTACT_NTFY_TOPIC?: string;
 }
 
 type ContactPayload = Record<string, unknown>;
+
+type Lead = {
+  name: string;
+  email: string;
+  phone: string | null;
+  project: string | null;
+  budget: string | null;
+  message: string;
+  location: string | null;
+};
 
 const LIMITS = {
   name: 100,
@@ -13,6 +28,9 @@ const LIMITS = {
   location: 200,
   message: 5000,
 };
+
+const DEFAULT_NOTIFY_TO = 'venethck34@gmail.com';
+const DEFAULT_FROM_EMAIL = 'Veneth Studio <onboarding@resend.dev>';
 
 function json(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
@@ -28,6 +46,233 @@ function cleanText(value: unknown): string {
 function optionalText(value: unknown): string | null {
   const text = cleanText(value);
   return text || null;
+}
+
+function oneLine(value: string): string {
+  return value.replace(/[\r\n]+/g, ' ').trim();
+}
+
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (ch) => {
+    switch (ch) {
+      case '&':
+        return '&amp;';
+      case '<':
+        return '&lt;';
+      case '>':
+        return '&gt;';
+      case '"':
+        return '&quot;';
+      default:
+        return '&#39;';
+    }
+  });
+}
+
+function formatLeadText(lead: Lead): string {
+  return [
+    `New enquiry from ${lead.name}`,
+    `Email: ${lead.email}`,
+    `Phone: ${lead.phone || 'Not provided'}`,
+    `Service: ${lead.project || 'Not specified'}`,
+    `Budget: ${lead.budget || 'Not provided'}`,
+    `Location: ${lead.location || 'Not provided'}`,
+    '',
+    'Message:',
+    lead.message,
+  ].join('\n');
+}
+
+function formatLeadHtml(lead: Lead): string {
+  const rows: Array<[string, string | null]> = [
+    ['Email', lead.email],
+    ['Phone', lead.phone],
+    ['Service', lead.project],
+    ['Budget', lead.budget],
+    ['Location', lead.location],
+    ['Message', lead.message],
+  ];
+  const cells = rows
+    .map(([label, value]) => {
+      const display = value
+        ? escapeHtml(value).replace(/\n/g, '<br>')
+        : '<span style="color:#8a7a65;">Not provided</span>';
+      return `<tr><th align="left" style="padding:6px 14px 6px 0;color:#6b5b45;vertical-align:top;">${label}</th><td style="padding:6px 0;color:#1a1612;">${display}</td></tr>`;
+    })
+    .join('');
+
+  return `<div style="font-family:Inter,Arial,sans-serif;font-size:14px;line-height:1.6;color:#1a1612;"><h2 style="margin:0 0 14px;font-size:18px;">New enquiry from ${escapeHtml(lead.name)}</h2><table cellpadding="0" cellspacing="0" border="0">${cells}</table></div>`;
+}
+
+async function fetchWithTimeout(url: string, init: RequestInit, ms = 8000): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), ms);
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function notifyByEmail(env: Env, lead: Lead, subject: string, text: string): Promise<boolean> {
+  const apiKey = cleanText(env.RESEND_API_KEY);
+  if (!apiKey) return false;
+
+  const to = cleanText(env.CONTACT_NOTIFY_TO) || DEFAULT_NOTIFY_TO;
+  const from = cleanText(env.CONTACT_FROM_EMAIL) || DEFAULT_FROM_EMAIL;
+
+  try {
+    const response = await fetchWithTimeout('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from,
+        to: [to],
+        reply_to: lead.email,
+        subject,
+        text,
+        html: formatLeadHtml(lead),
+      }),
+    });
+
+    if (!response.ok) {
+      const body = await response.text().catch(() => '');
+      console.error('Lead email notification failed:', response.status, body.slice(0, 500));
+      return false;
+    }
+    return true;
+  } catch (error) {
+    console.error('Lead email notification error:', error);
+    return false;
+  }
+}
+
+async function notifyByWebhook(env: Env, lead: Lead, subject: string, text: string): Promise<boolean> {
+  const url = cleanText(env.CONTACT_WEBHOOK_URL);
+  if (!url) return false;
+
+  let host = '';
+  try {
+    host = new URL(url).hostname.toLowerCase();
+  } catch {
+    console.error('Lead webhook notification skipped: invalid CONTACT_WEBHOOK_URL');
+    return false;
+  }
+
+  let payload: unknown;
+  if (
+    host === 'discord.com' ||
+    host === 'discordapp.com' ||
+    host.endsWith('.discord.com') ||
+    host.endsWith('.discordapp.com')
+  ) {
+    const fields = [
+      { name: 'Email', value: lead.email.slice(0, 1024), inline: true },
+      { name: 'Phone', value: (lead.phone || 'Not provided').slice(0, 1024), inline: true },
+      { name: 'Service', value: (lead.project || 'Not specified').slice(0, 1024), inline: true },
+      { name: 'Budget', value: (lead.budget || 'Not provided').slice(0, 1024), inline: true },
+      { name: 'Location', value: (lead.location || 'Not provided').slice(0, 1024), inline: true },
+      {
+        name: 'Message',
+        value: lead.message.length > 1024 ? `${lead.message.slice(0, 1021)}...` : lead.message,
+        inline: false,
+      },
+    ];
+    payload = {
+      embeds: [
+        {
+          title: `New enquiry: ${lead.name}`.slice(0, 256),
+          color: 0xc9a84c,
+          fields,
+          timestamp: new Date().toISOString(),
+        },
+      ],
+    };
+  } else if (host === 'hooks.slack.com') {
+    payload = { text: `*${subject}*\n${text}` };
+  } else {
+    payload = { event: 'contact_submission', subject, ...lead };
+  }
+
+  try {
+    const response = await fetchWithTimeout(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      const body = await response.text().catch(() => '');
+      console.error('Lead webhook notification failed:', response.status, body.slice(0, 500));
+      return false;
+    }
+    return true;
+  } catch (error) {
+    console.error('Lead webhook notification error:', error);
+    return false;
+  }
+}
+
+async function notifyByNtfy(env: Env, lead: Lead, text: string): Promise<boolean> {
+  const topic = cleanText(env.CONTACT_NTFY_TOPIC);
+  if (!topic) return false;
+
+  if (!/^[A-Za-z0-9_-]{1,64}$/.test(topic)) {
+    console.error('Lead ntfy notification skipped: invalid CONTACT_NTFY_TOPIC');
+    return false;
+  }
+
+  try {
+    const response = await fetchWithTimeout(`https://ntfy.sh/${topic}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        Title: oneLine(`New enquiry: ${lead.name}`).slice(0, 120),
+        Priority: 'high',
+        Tags: 'email,studio',
+      },
+      body: text.slice(0, 3500),
+    });
+
+    if (!response.ok) {
+      const body = await response.text().catch(() => '');
+      console.error('Lead ntfy notification failed:', response.status, body.slice(0, 500));
+      return false;
+    }
+    return true;
+  } catch (error) {
+    console.error('Lead ntfy notification error:', error);
+    return false;
+  }
+}
+
+async function notifyLead(env: Env, lead: Lead): Promise<boolean> {
+  const hasEmail = Boolean(cleanText(env.RESEND_API_KEY));
+  const hasWebhook = Boolean(cleanText(env.CONTACT_WEBHOOK_URL));
+  const hasNtfy = Boolean(cleanText(env.CONTACT_NTFY_TOPIC));
+
+  if (!hasEmail && !hasWebhook && !hasNtfy) {
+    console.warn(
+      'Lead saved but no notification channel configured (set RESEND_API_KEY, CONTACT_WEBHOOK_URL, or CONTACT_NTFY_TOPIC).'
+    );
+    return false;
+  }
+
+  const subject = oneLine(
+    `New enquiry: ${lead.name} - ${lead.project || 'General'}`
+  ).slice(0, 180);
+  const text = formatLeadText(lead);
+
+  const results = await Promise.all([
+    hasEmail ? notifyByEmail(env, lead, subject, text) : Promise.resolve(false),
+    hasWebhook ? notifyByWebhook(env, lead, subject, text) : Promise.resolve(false),
+    hasNtfy ? notifyByNtfy(env, lead, text) : Promise.resolve(false),
+  ]);
+
+  return results.some(Boolean);
 }
 
 async function readPayload(request: Request): Promise<ContactPayload | null> {
@@ -54,7 +299,11 @@ async function readPayload(request: Request): Promise<ContactPayload | null> {
   return null;
 }
 
-export async function onRequest(context: { request: Request; env: Env }): Promise<Response> {
+export async function onRequest(context: {
+  request: Request;
+  env: Env;
+  waitUntil?: (promise: Promise<unknown>) => void;
+}): Promise<Response> {
   const { request, env } = context;
 
   if (request.method !== 'POST') {
@@ -117,6 +366,14 @@ export async function onRequest(context: { request: Request; env: Env }): Promis
       message,
       location
     ).run();
+
+    const lead: Lead = { name, email, phone, project, budget, message, location };
+    const notification = notifyLead(env, lead);
+    if (typeof context.waitUntil === 'function') {
+      context.waitUntil(notification);
+    } else {
+      await notification;
+    }
 
     return json({
       success: true,

@@ -6,7 +6,7 @@ applyTo:
   - **/publish-openvsx.js
   - **/.github/workflows/publish*.yml
   - **/00-extension-registries.md
-deployedAt: "2026-12-19T19:50:04.443Z"
+deployedAt: "2026-12-19T20:26:55.150Z"
 ---
 
 # cursor-kiro-extension-publishing

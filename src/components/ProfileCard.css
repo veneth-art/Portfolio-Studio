@@ -45,7 +45,7 @@
   isolation: isolate;
 }
 
-.profile-card__sheen,
+/*.profile-card__sheen,
 .profile-card__holo,
 .profile-card__scrim,
 .profile-card__tile-rim,
@@ -59,15 +59,13 @@
 }
 
 .profile-card__sheen {
-  background: radial-gradient(
-    farthest-corner circle at calc(var(--pc-light-x) - 10px) calc(var(--pc-light-y) - 10px),
-    var(--pc-sheen) 0%,
-    transparent 55%
-  );
+  background: radial-gradient(farthest-corner circle at calc(var(--pc-light-x) - 10px) calc(var(--pc-light-y) - 10px),
+      var(--pc-sheen) 0%,
+      transparent 55%);
   opacity: calc(var(--pc-holo) * var(--pc-active));
-}
+}*/
 
-.profile-card__holo {
+/*.profile-card__holo {
   --pc-spectrum: repeating-linear-gradient(
     0deg,
     hsl(2, 100%, 73%) 5%,
@@ -122,9 +120,9 @@
   position: absolute;
   inset: 0;
   opacity: calc(var(--pc-active) * var(--pc-holo-detail));
-}
+}*/
 
-.profile-card__holo-glow {
+/*.profile-card__holo-glow {
   background-image:
     linear-gradient(
       45deg,
@@ -164,11 +162,10 @@
   background-blend-mode: color, hard-light;
   mix-blend-mode: difference;
   filter: brightness(0.8) contrast(1.5);
-}
+}*/
 
 .profile-card__photo {
   position: absolute;
-  /*inset: calc(var(--pc-parallax) * -1);*/
   width: calc(100% + var(--pc-parallax) * 2);
   height: calc(100% + var(--pc-parallax) * 2);
   object-fit: cover;
@@ -179,7 +176,7 @@
   -webkit-user-select: none;
 }
 
-.profile-card__scrim {
+/*.profile-card__scrim {
   background: linear-gradient(
     to top,
     rgba(0, 0, 0, 0.6) 0%,
@@ -192,7 +189,7 @@
     rgba(0, 0, 0, 0.02) 46%,
     rgba(0, 0, 0, 0) 52%
   );
-}
+}*/
 
 .profile-card__info {
   position: absolute;
@@ -335,22 +332,18 @@
 }
 
 .profile-card__glare {
-  background: radial-gradient(
-    farthest-corner circle at var(--pc-light-x) var(--pc-light-y),
-    rgba(255, 255, 255, 0.8) 0%,
-    rgba(255, 255, 255, 0.36) 20%,
-    rgba(255, 255, 255, 0) 60%
-  );
+  background: radial-gradient(farthest-corner circle at var(--pc-light-x) var(--pc-light-y),
+      rgba(255, 255, 255, 0.8) 0%,
+      rgba(255, 255, 255, 0.36) 20%,
+      rgba(255, 255, 255, 0) 60%);
   mix-blend-mode: overlay;
   opacity: calc(var(--pc-glare) * var(--pc-active));
 }
 
 .profile-card__shade {
-  background: radial-gradient(
-    farthest-corner circle at var(--pc-light-x) var(--pc-light-y),
-    transparent 30%,
-    var(--pc-shade) 100%
-  );
+  background: radial-gradient(farthest-corner circle at var(--pc-light-x) var(--pc-light-y),
+      transparent 30%,
+      var(--pc-shade) 100%);
   opacity: calc(var(--pc-glare) * var(--pc-tilt));
 }
 

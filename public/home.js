@@ -116,7 +116,8 @@
           form.reset();
           var sel = form.querySelector('select.is-placeholder');
           if (sel) sel.classList.add('is-placeholder');
-          if (msg) { msg.className = 'ds-form-status'; msg.textContent = 'Thank you! Your enquiry has been sent. We will get back to you within 24 hours.'; }
+          if (msg) { msg.className = 'ds-form-status'; msg.textContent = ''; }
+          form.hidden = true;
           if (success) { success.removeAttribute('hidden'); success.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
         })
         .catch(function (err) {
@@ -134,6 +135,7 @@
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
         if (success) success.setAttribute('hidden', '');
+        form.hidden = false;
         if (msg) { msg.className = 'ds-form-status'; msg.textContent = ''; }
       });
     }

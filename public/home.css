@@ -1836,6 +1836,11 @@ body.home .hero-right {
   text-align: right;
 }
 
+.ds-contact-form[hidden],
+.ds-contact-success[hidden] {
+  display: none;
+}
+
 .ds-contact-success h3,
 .ds-contact-success p {
   text-align: right;

@@ -2149,7 +2149,7 @@ a.ds-info-card:hover .ds-icon-tile {
 
   .hero-wrap {
     grid-template-columns: minmax(0, 1fr);
-    padding: 108px 24px 0;
+    padding: 108px 24px 48px;
     gap: 40px;
   }
 

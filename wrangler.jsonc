@@ -2,6 +2,12 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "veneth-studio",
   "compatibility_date": "2025-01-01",
-  "pages_build_output_dir": "./dist"
-
+  "pages_build_output_dir": "./dist",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "veneth-studio",
+      "database_id": "bdaa8030-de52-4a75-b934-4a3d2feaf2ae"
+    }
+  ]
 }

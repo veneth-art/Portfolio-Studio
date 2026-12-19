@@ -200,8 +200,8 @@ body.home {
 .hero-h1 {
   font-family: 'Playfair Display', serif;
   font-weight: 400;
-  font-size: clamp(38px, 4.2vw, 64px);
-  line-height: 1.06;
+  font-size: clamp(28px, 4.0vw, 44px);
+  line-height: 1.00;
   letter-spacing: -0.012em;
   color: var(--text-primary);
   max-width: 830px;

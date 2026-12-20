@@ -8,7 +8,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        main: path.resolve(__dirname, 'public/index.html'),
+        main: path.join(import.meta.dirname, 'public/index.html'),
       },
     },
   },

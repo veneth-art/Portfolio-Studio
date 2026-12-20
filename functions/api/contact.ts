@@ -4,7 +4,8 @@ interface Env {
   CONTACT_NOTIFY_TO?: string;
   CONTACT_FROM_EMAIL?: string;
   CONTACT_WEBHOOK_URL?: string;
-  CONTACT_NTFY_TOPIC?: string;
+  TELEGRAM_BOT_TOKEN?: string;
+  TELEGRAM_CHAT_ID?: string;
 }
 
 type ContactPayload = Record<string, unknown>;
@@ -216,35 +217,62 @@ async function notifyByWebhook(env: Env, lead: Lead, subject: string, text: stri
   }
 }
 
-async function notifyByNtfy(env: Env, lead: Lead, text: string): Promise<boolean> {
-  const topic = cleanText(env.CONTACT_NTFY_TOPIC);
-  if (!topic) return false;
+function escapeTelegramHtml(value: string): string {
+  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
 
-  if (!/^[A-Za-z0-9_-]{1,64}$/.test(topic)) {
-    console.error('Lead ntfy notification skipped: invalid CONTACT_NTFY_TOPIC');
+async function notifyByTelegram(env: Env, lead: Lead): Promise<boolean> {
+  const token = cleanText(env.TELEGRAM_BOT_TOKEN);
+  const chatId = cleanText(env.TELEGRAM_CHAT_ID);
+  if (!token || !chatId) return false;
+
+  if (!/^\d+:[A-Za-z0-9_-]{20,}$/.test(token)) {
+    console.error('Lead Telegram notification skipped: invalid TELEGRAM_BOT_TOKEN');
     return false;
   }
 
+  const lines = [
+    '<b>New enquiry</b>',
+    `<b>Name:</b> ${escapeTelegramHtml(lead.name)}`,
+    `<b>Email:</b> ${escapeTelegramHtml(lead.email)}`,
+    `<b>Phone:</b> ${escapeTelegramHtml(lead.phone || 'Not provided')}`,
+    `<b>Service:</b> ${escapeTelegramHtml(lead.project || 'Not specified')}`,
+    `<b>Budget:</b> ${escapeTelegramHtml(lead.budget || 'Not provided')}`,
+    `<b>Location:</b> ${escapeTelegramHtml(lead.location || 'Not provided')}`,
+    '',
+    '<b>Message:</b>',
+    escapeTelegramHtml(lead.message),
+  ];
+  const text = lines.join('\n');
+  const body =
+    text.length > 4000
+      ? `${text.slice(0, 3997).replace(/&[a-zA-Z#]*$/, '')}...`
+      : text;
+
   try {
-    const response = await fetchWithTimeout(`https://ntfy.sh/${topic}`, {
+    const response = await fetchWithTimeout(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'text/plain; charset=utf-8',
-        Title: oneLine(`New enquiry: ${lead.name}`).slice(0, 120),
-        Priority: 'high',
-        Tags: 'email,studio',
-      },
-      body: text.slice(0, 3500),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text: body,
+        parse_mode: 'HTML',
+        disable_web_page_preview: true,
+      }),
     });
 
-    if (!response.ok) {
-      const body = await response.text().catch(() => '');
-      console.error('Lead ntfy notification failed:', response.status, body.slice(0, 500));
+    const payload = (await response.json().catch(() => null)) as { ok?: boolean; description?: string } | null;
+    if (!response.ok || !payload?.ok) {
+      console.error(
+        'Lead Telegram notification failed:',
+        response.status,
+        (payload?.description || '').slice(0, 500)
+      );
       return false;
     }
     return true;
   } catch (error) {
-    console.error('Lead ntfy notification error:', error);
+    console.error('Lead Telegram notification error:', error);
     return false;
   }
 }
@@ -252,11 +280,11 @@ async function notifyByNtfy(env: Env, lead: Lead, text: string): Promise<boolean
 async function notifyLead(env: Env, lead: Lead): Promise<boolean> {
   const hasEmail = Boolean(cleanText(env.RESEND_API_KEY));
   const hasWebhook = Boolean(cleanText(env.CONTACT_WEBHOOK_URL));
-  const hasNtfy = Boolean(cleanText(env.CONTACT_NTFY_TOPIC));
+  const hasTelegram = Boolean(cleanText(env.TELEGRAM_BOT_TOKEN) && cleanText(env.TELEGRAM_CHAT_ID));
 
-  if (!hasEmail && !hasWebhook && !hasNtfy) {
+  if (!hasEmail && !hasWebhook && !hasTelegram) {
     console.warn(
-      'Lead saved but no notification channel configured (set RESEND_API_KEY, CONTACT_WEBHOOK_URL, or CONTACT_NTFY_TOPIC).'
+      'Lead saved but no notification channel configured (set RESEND_API_KEY, CONTACT_WEBHOOK_URL, or TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID).'
     );
     return false;
   }
@@ -269,7 +297,7 @@ async function notifyLead(env: Env, lead: Lead): Promise<boolean> {
   const results = await Promise.all([
     hasEmail ? notifyByEmail(env, lead, subject, text) : Promise.resolve(false),
     hasWebhook ? notifyByWebhook(env, lead, subject, text) : Promise.resolve(false),
-    hasNtfy ? notifyByNtfy(env, lead, text) : Promise.resolve(false),
+    hasTelegram ? notifyByTelegram(env, lead) : Promise.resolve(false),
   ]);
 
   return results.some(Boolean);

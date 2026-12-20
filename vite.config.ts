@@ -1,9 +1,10 @@
 import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
 import path from 'path'
 
+// The site is plain static HTML/CSS/JS in `public/`.
+// Vite copies that folder to `dist/` and the postbuild step copies the emitted
+// `index.html` to the site root.
 export default defineConfig({
-  plugins: [react()],
   build: {
     rollupOptions: {
       input: {

@@ -13,28 +13,69 @@
   var burger = d.getElementById('burger');
   var menu = d.getElementById('nav-menu');
   var scrim = d.getElementById('nav-scrim');
-  function setMenu(open) {
+  var mobileNav = window.matchMedia('(max-width: 860px)');
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var menuLinks = menu ? Array.prototype.slice.call(menu.querySelectorAll('a[href], button:not([disabled])')) : [];
+
+  function menuIsOpen() { return !!(menu && menu.classList.contains('open')); }
+
+  // Keep the off-screen drawer out of the tab order and the accessibility tree.
+  function syncMenuA11y() {
+    if (!menu || !burger) return;
+    var offscreen = mobileNav.matches && !menuIsOpen();
+    if ('inert' in menu) menu.inert = offscreen;
+    if (offscreen) menu.setAttribute('aria-hidden', 'true');
+    else menu.removeAttribute('aria-hidden');
+  }
+
+  function setMenu(open, keepFocus) {
     if (!burger || !menu) return;
+    var wasOpen = menuIsOpen();
+    if (open === wasOpen) { syncMenuA11y(); return; }
     burger.classList.toggle('open', open);
     menu.classList.toggle('open', open);
     if (scrim) scrim.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', String(open));
     d.body.style.overflow = open ? 'hidden' : '';
+    syncMenuA11y();
+    if (open) {
+      if (menuLinks.length) menuLinks[0].focus();
+    } else if (!keepFocus) {
+      burger.focus();
+    }
   }
-  if (burger) burger.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
-  if (scrim) scrim.addEventListener('click', function () { setMenu(false); });
-  d.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
-  if (menu) menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
 
-  // Scroll reveal
+  syncMenuA11y();
+  if (burger) burger.addEventListener('click', function () { setMenu(!menuIsOpen()); });
+  if (scrim) scrim.addEventListener('click', function () { setMenu(false); });
+  if (menu) menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false, true); });
+  d.addEventListener('keydown', function (e) {
+    if (!menuIsOpen()) return;
+    if (e.key === 'Escape') { setMenu(false); return; }
+    if (e.key !== 'Tab' || !burger) return;
+    // Focus trap: menu links then the burger, wrapping both directions.
+    var stops = menuLinks.concat([burger]);
+    var first = stops[0];
+    var last = stops[stops.length - 1];
+    if (e.shiftKey && d.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && d.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  if (mobileNav.addEventListener) {
+    mobileNav.addEventListener('change', function () {
+      if (!mobileNav.matches) setMenu(false, true);
+      syncMenuA11y();
+    });
+  }
+
+  // Scroll reveal (skipped entirely when the visitor prefers reduced motion)
   var items = d.querySelectorAll('[data-reveal]');
-  if ('IntersectionObserver' in window) {
+  if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('is-visible'); });
+  } else {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     items.forEach(function (el) { io.observe(el); });
-  } else {
-    items.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
   // Contact form -> /api/contact
@@ -47,7 +88,8 @@
       var fd = new FormData(form);
       var body = {
         name: fd.get('name'), email: fd.get('email'), phone: fd.get('phone'),
-        project: fd.get('project'), message: fd.get('message'), website: fd.get('website')
+        project: fd.get('project'), message: fd.get('message'), website: fd.get('website'),
+        turnstileToken: fd.get('cf-turnstile-response') || ''
       };
       btn.disabled = true; btn.setAttribute('aria-busy', 'true');
       msg.className = 'form-msg'; msg.textContent = 'Sending...';

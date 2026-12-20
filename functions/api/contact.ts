@@ -6,6 +6,40 @@ interface Env {
   CONTACT_WEBHOOK_URL?: string;
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
+  TURNSTILE_SECRET_KEY?: string;
+}
+
+// Maximum accepted request body. The form's own limits total well under this.
+const MAX_BODY_BYTES = 25000;
+
+// In-isolate throttle: best-effort only (isolates are short-lived and
+// per-location). Edge WAF rate limiting is still the primary control.
+const RATE_LIMIT = { max: 6, windowMs: 10 * 60 * 1000, maxKeys: 1000 };
+const recentRequests = new Map<string, { count: number; resetAt: number }>();
+
+function isRateLimited(key: string, now = Date.now()): boolean {
+  if (!key) return false;
+  if (recentRequests.size > RATE_LIMIT.maxKeys) {
+    recentRequests.forEach((entry, k) => {
+      if (entry.resetAt <= now) recentRequests.delete(k);
+    });
+  }
+  const entry = recentRequests.get(key);
+  if (!entry || entry.resetAt <= now) {
+    recentRequests.set(key, { count: 1, resetAt: now + RATE_LIMIT.windowMs });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > RATE_LIMIT.max;
+}
+
+function allowedOrigin(origin: string): boolean {
+  if (origin === 'https://veneth-studio.pages.dev') return true;
+  // Cloudflare Pages preview / branch deployments for this project.
+  if (/^https:\/\/[a-z0-9-]+\.veneth-studio\.pages\.dev$/.test(origin)) return true;
+  // Local development only.
+  if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) return true;
+  return false;
 }
 
 type ContactPayload = Record<string, unknown>;
@@ -36,7 +70,11 @@ const DEFAULT_FROM_EMAIL = 'Veneth Studio <onboarding@resend.dev>';
 function json(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+    },
   });
 }
 
@@ -303,26 +341,91 @@ async function notifyLead(env: Env, lead: Lead): Promise<boolean> {
   return results.some(Boolean);
 }
 
-async function readPayload(request: Request): Promise<ContactPayload | null> {
-  const contentType = (request.headers.get('content-type') || '').toLowerCase();
+async function verifyTurnstile(env: Env, request: Request, token: string): Promise<boolean> {
+  const secret = cleanText(env.TURNSTILE_SECRET_KEY);
+  if (!secret) return true;
+  if (!token) return false;
+
+  const body = new URLSearchParams({ secret, response: token });
+  const ip = cleanText(request.headers.get('cf-connecting-ip'));
+  if (ip) body.set('remoteip', ip);
+
   try {
-    if (contentType.includes('application/json')) {
-      const parsed = await request.json();
-      return parsed && typeof parsed === 'object' ? (parsed as ContactPayload) : null;
+    const response = await fetchWithTimeout(
+      'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString(),
+      }
+    );
+    const payload = (await response.json().catch(() => null)) as { success?: boolean } | null;
+    return Boolean(payload?.success);
+  } catch (error) {
+    console.error('Turnstile verification error:', error);
+    return false;
+  }
+}
+
+async function readRawBody(request: Request): Promise<string | null> {
+  const declared = Number(request.headers.get('content-length'));
+  if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) return null;
+  if (!request.body) return '';
+
+  // Stream the body so an oversized chunked upload is cancelled as soon as it
+  // crosses the limit instead of being buffered in full.
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  let tooLarge = false;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!value || value.byteLength === 0) continue;
+      total += value.byteLength;
+      if (total > MAX_BODY_BYTES) {
+        tooLarge = true;
+        await reader.cancel().catch(() => undefined);
+        break;
+      }
+      chunks.push(value);
     }
-    if (
-      contentType.includes('application/x-www-form-urlencoded') ||
-      contentType.includes('multipart/form-data')
-    ) {
-      const form = await request.formData();
-      const data: ContactPayload = {};
-      form.forEach((value, key) => {
-        if (typeof value === 'string') data[key] = value;
-      });
-      return data;
+  } finally {
+    try {
+      reader.releaseLock();
+    } catch {
+      // Already released by cancel().
     }
-  } catch {
-    return null;
+  }
+  if (tooLarge) return null;
+
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(bytes);
+}
+
+function parsePayload(raw: string, contentType: string): ContactPayload | null {
+  if (contentType.includes('application/json')) {
+    try {
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+        ? (parsed as ContactPayload)
+        : null;
+    } catch {
+      return null;
+    }
+  }
+  if (contentType.includes('application/x-www-form-urlencoded')) {
+    const data: ContactPayload = {};
+    new URLSearchParams(raw).forEach((value, key) => {
+      data[key] = value;
+    });
+    return data;
   }
   return null;
 }
@@ -342,8 +445,42 @@ export async function onRequest(context: {
     return json({ error: 'Database not configured' }, 500);
   }
 
+  // Reject cross-site browser submissions. Requests with neither header are
+  // allowed through to the rate limit below (curl/API clients omit Origin).
+  const originHeader = cleanText(request.headers.get('origin'));
+  const refererHeader = cleanText(request.headers.get('referer'));
+  let source = originHeader;
+  if (!source && refererHeader) {
+    try {
+      source = new URL(refererHeader).origin;
+    } catch {
+      source = refererHeader;
+    }
+  }
+  if (source && !allowedOrigin(source)) {
+    return json({ error: 'Forbidden' }, 403);
+  }
+
+  const clientIp = cleanText(request.headers.get('cf-connecting-ip'));
+  if (isRateLimited(clientIp)) {
+    return json({ error: 'Too many requests. Please try again later.' }, 429);
+  }
+
+  const contentType = (request.headers.get('content-type') || '').toLowerCase();
+  if (
+    !contentType.includes('application/json') &&
+    !contentType.includes('application/x-www-form-urlencoded')
+  ) {
+    return json({ error: 'Unsupported content type' }, 415);
+  }
+
   try {
-    const data = await readPayload(request);
+    const raw = await readRawBody(request);
+    if (raw === null) {
+      return json({ error: 'Request body too large' }, 413);
+    }
+
+    const data = parsePayload(raw, contentType);
     if (!data) {
       return json({ error: 'Invalid request body' }, 400);
     }
@@ -351,6 +488,10 @@ export async function onRequest(context: {
     // Honeypot field: silently accept bot submissions without storing them.
     if (cleanText(data.website)) {
       return json({ success: true });
+    }
+
+    if (!(await verifyTurnstile(env, request, cleanText(data.turnstileToken)))) {
+      return json({ error: 'Verification failed. Please refresh the page and try again.' }, 403);
     }
 
     const name = cleanText(data.name);
@@ -382,7 +523,7 @@ export async function onRequest(context: {
       return json({ error: 'Invalid email address' }, 400);
     }
 
-    const result = await env.DB.prepare(`
+    await env.DB.prepare(`
       INSERT INTO contacts (name, email, phone, project_type, budget, message, location)
       VALUES (?, ?, ?, ?, ?, ?, ?)
     `).bind(
@@ -403,11 +544,7 @@ export async function onRequest(context: {
       await notification;
     }
 
-    return json({
-      success: true,
-      message: 'Contact form submitted successfully',
-      id: result.meta?.last_row_id,
-    });
+    return json({ success: true });
   } catch (error) {
     console.error('Contact API error:', error);
     return json({ error: 'Internal server error' }, 500);

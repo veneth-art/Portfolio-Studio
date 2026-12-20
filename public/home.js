@@ -3,6 +3,7 @@
    accordion, googly eyes, home-contact-form, select placeholder, hero .in entrance. */
 (function () {
   var d = document;
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   // ── hero .in entrance fallback (pages.js adds .is-visible on [data-reveal];
   //    hero entrance uses .in added here after load) ──────────────────────
@@ -40,7 +41,7 @@
 
   // ── googly eyes (two .ds-eyes instances: top + info) ──────────────────
   function trackEyes(container) {
-    if (!container) return;
+    if (!container || reduceMotion) return;
     var eyes = container.querySelectorAll('.ds-eye');
     if (!eyes.length) return;
 
@@ -99,7 +100,8 @@
       var fd = new FormData(form);
       var body = {
         name: fd.get('name'), email: fd.get('email'), phone: fd.get('phone'),
-        project: fd.get('project'), message: fd.get('message'), website: fd.get('website')
+        project: fd.get('project'), message: fd.get('message'), website: fd.get('website'),
+        turnstileToken: fd.get('cf-turnstile-response') || ''
       };
       if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); }
       if (btnLabel) btnLabel.textContent = 'Sending…';
@@ -118,7 +120,7 @@
           if (sel) sel.classList.add('is-placeholder');
           if (msg) { msg.className = 'ds-form-status'; msg.textContent = ''; }
           form.hidden = true;
-          if (success) { success.removeAttribute('hidden'); success.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+          if (success) { success.removeAttribute('hidden'); success.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }); }
         })
         .catch(function (err) {
           if (msg) {
@@ -322,7 +324,7 @@
   // #project-stack into the same structure the React component renders.
   (function projectScrollStack() {
     var stack = d.getElementById('project-stack');
-    if (!stack) return;
+    if (!stack || reduceMotion) return;
     var slots = Array.prototype.slice.call(stack.children).filter(function (el) {
       return el.classList && el.classList.contains('project-slot');
     });

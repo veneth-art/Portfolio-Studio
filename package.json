@@ -9,21 +9,7 @@
     "postbuild": "node -e \"require('fs').copyFileSync('dist/public/index.html','dist/index.html')\"",
     "preview": "vite preview"
   },
-  "dependencies": {
-    "@hugeicons/core-free-icons": "^4.5.0",
-    "@hugeicons/react": "^1.1.11",
-    "lenis": "^1.1.14",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
-    "styled-components": "^6.3.12",
-    "three": "^0.170.0"
-  },
   "devDependencies": {
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
-    "@types/three": "^0.170.0",
-    "@vitejs/plugin-react": "^6.0.1",
-    "typescript": "~5.9.3",
     "vite": "^8.0.1"
   }
 }

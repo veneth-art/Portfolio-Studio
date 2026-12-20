@@ -1,5 +1,4 @@
 User-agent: *
-Content-Signal: ai-train=no, search=yes, ai-retrieval=yes
 Allow: /
 Disallow: /api/
 

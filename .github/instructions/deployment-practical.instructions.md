@@ -13,7 +13,7 @@ applyTo:
   - **/azure-pipelines.yml
   - **/.env*
   - **/deployment/**
-deployedAt: "2026-12-20T06:58:27.200Z"
+deployedAt: "2026-12-20T09:12:12.263Z"
 ---
 
 # deployment-practical

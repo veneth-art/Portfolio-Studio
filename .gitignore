@@ -66,6 +66,9 @@ firebase_tokens.json
 #pub.sh
 pub.sh
 
+# Large local recordings / exports (not used by the site)
+Main Edit.mp4
+
 #test-deploy
 test-deploy.sh
 
@@ -76,4 +79,6 @@ test-deploy.sh
 .github/workspace/*
 .github/workflows/*
 
-#
+.dev.vars
+.dev.vars.*
+

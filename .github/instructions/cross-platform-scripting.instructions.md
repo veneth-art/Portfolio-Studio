@@ -7,7 +7,7 @@ applyTo:
   - **/*.sh
   - **/*.cmd
   - **/*.bat
-deployedAt: "2026-12-21T05:30:09.330Z"
+deployedAt: "2026-12-21T05:41:49.340Z"
 ---
 
 # cross-platform-scripting

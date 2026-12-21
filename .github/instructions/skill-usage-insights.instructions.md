@@ -4,7 +4,7 @@ description: "Analyze recorded skill usage in this project (.claude/learning/run
 applyTo:
   - **/.claude/learning/runs.jsonl
   - **/.claude/skills/**
-deployedAt: "2026-12-21T05:30:09.338Z"
+deployedAt: "2026-12-21T05:41:49.346Z"
 ---
 
 # skill-usage-insights

@@ -441,10 +441,6 @@ export async function onRequest(context: {
     return json({ error: 'Method not allowed' }, 405);
   }
 
-  if (!env.DB) {
-    return json({ error: 'Database not configured' }, 500);
-  }
-
   // Reject cross-site browser submissions. Requests with neither header are
   // allowed through to the rate limit below (curl/API clients omit Origin).
   const originHeader = cleanText(request.headers.get('origin'));
@@ -523,18 +519,20 @@ export async function onRequest(context: {
       return json({ error: 'Invalid email address' }, 400);
     }
 
-    await env.DB.prepare(`
-      INSERT INTO contacts (name, email, phone, project_type, budget, message, location)
-      VALUES (?, ?, ?, ?, ?, ?, ?)
-    `).bind(
-      name,
-      email,
-      phone,
-      project,
-      budget,
-      message,
-      location
-    ).run();
+    if (env.DB) {
+      await env.DB.prepare(`
+        INSERT INTO contacts (name, email, phone, project_type, budget, message, location)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+      `).bind(
+        name,
+        email,
+        phone,
+        project,
+        budget,
+        message,
+        location
+      ).run();
+    }
 
     const lead: Lead = { name, email, phone, project, budget, message, location };
     const notification = notifyLead(env, lead);

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "postbuild": "node -e \"require('fs').copyFileSync('dist/public/index.html','dist/index.html')\"",
+    "postbuild": "node -e \"require('fs').cpSync('functions','dist/functions',{recursive:true}); require('fs').copyFileSync('_redirects','dist/_redirects'); require('fs').copyFileSync('dist/public/index.html','dist/index.html')\"",
     "preview": "vite preview",
     "deploy": "wrangler pages deploy dist"
   },

@@ -4,28 +4,28 @@
 
 ## Pages
 
-- [Home](https://veneth-studio.pages.dev/) - Overview of services, featured projects, client reviews, and contact options.
-- [Services](https://veneth-studio.pages.dev/services) - Website design & development, business websites, CMS dashboard websites, e-commerce websites, portfolio websites, brand identity, and no-code development.
-- [Projects](https://veneth-studio.pages.dev/projects) - Featured work: MS Furniture, Rhymer Corp (real estate website and business card), KARMA by Sapna, and TAMT Travels.
-- [About](https://veneth-studio.pages.dev/about) - Background of Veneth ChandraKumar and Veneth Studio.
-- [Reviews](https://veneth-studio.pages.dev/reviews) - Client testimonials from GSSS & Co, Rhymer Corp, KARMA by Sapna, and Ravanaa Events.
-- [Contact](https://veneth-studio.pages.dev/contact) - Contact form, email, WhatsApp, Instagram, Behance, LinkedIn, and Facebook.
+- [Home](https://veneth-studio.pages.dev/): Overview of services, featured projects, client reviews, and contact options.
+- [Services](https://veneth-studio.pages.dev/services): Website design & development, business websites, CMS dashboard websites, e-commerce websites, portfolio websites, brand identity, and no-code development.
+- [Projects](https://veneth-studio.pages.dev/projects): Featured work: MS Furniture, Rhymer Corp (real estate website and business card), KARMA by Sapna, and TAMT Travels.
+- [About](https://veneth-studio.pages.dev/about): Background of Veneth ChandraKumar and Veneth Studio.
+- [Reviews](https://veneth-studio.pages.dev/reviews): Client testimonials from GSSS & Co, Rhymer Corp, KARMA by Sapna, and Ravanaa Events.
+- [Contact](https://veneth-studio.pages.dev/contact): Contact form, email, WhatsApp, Instagram, Behance, LinkedIn, and Facebook.
 
 ## Key Facts
 
-- Founded by Veneth ChandraKumar
-- Based in Trichy, Tamil Nadu, India
-- Services: website design & development, business websites, CMS dashboard websites, e-commerce websites, portfolio websites, brand identity, no-code development
-- Toolkit: Figma, Framer, Webflow, Wix Studio, Vibe Coding, AI-assisted workflows
-- Featured projects: MS Furniture (e-commerce furniture), Rhymer Corp (real estate website and business card), KARMA by Sapna (business card design), TAMT Travels (travel & transport website)
-- Client sectors: furniture e-commerce, real estate, travel & transport, branding, home decor, events
+- [Founder](https://veneth-studio.pages.dev/about): Veneth ChandraKumar
+- [Based in](https://veneth-studio.pages.dev/contact): Trichy, Tamil Nadu, India
+- [Services](https://veneth-studio.pages.dev/services): website design & development, business websites, CMS dashboard websites, e-commerce websites, portfolio websites, brand identity, no-code development
+- [Toolkit](https://veneth-studio.pages.dev/services): Figma, Framer, Webflow, Wix Studio, Vibe Coding, AI-assisted workflows
+- [Featured projects](https://veneth-studio.pages.dev/projects): MS Furniture (e-commerce furniture), Rhymer Corp (real estate website and business card), KARMA by Sapna (business card design), TAMT Travels (travel & transport website)
+- [Client sectors](https://veneth-studio.pages.dev/projects): furniture e-commerce, real estate, travel & transport, branding, home decor, events
 
 ## Contact
 
-- Website: https://veneth-studio.pages.dev/
-- Email: venethck34@gmail.com
-- WhatsApp: +91 90920 81231
-- Instagram: https://www.instagram.com/veneth.studio/
-- Behance: https://www.behance.net/veneth_studio
-- LinkedIn: https://www.linkedin.com/in/venethchandrakumar/
-- Facebook: https://www.facebook.com/venethstudio
+- [Website](https://veneth-studio.pages.dev/): https://veneth-studio.pages.dev/
+- [Email](mailto:venethck34@gmail.com): venethck34@gmail.com
+- [WhatsApp](https://wa.me/919092081231): +91 90920 81231
+- [Instagram](https://www.instagram.com/veneth.studio/): https://www.instagram.com/veneth.studio/
+- [Behance](https://www.behance.net/veneth_studio): https://www.behance.net/veneth_studio
+- [LinkedIn](https://www.linkedin.com/in/venethchandrakumar/): https://www.linkedin.com/in/venethchandrakumar/
+- [Facebook](https://www.facebook.com/venethstudio): https://www.facebook.com/venethstudio

@@ -33,7 +33,15 @@ function isRateLimited(key: string, now = Date.now()): boolean {
   return entry.count > RATE_LIMIT.max;
 }
 
-function allowedOrigin(origin: string): boolean {
+function allowedOrigin(origin: string, requestUrl?: string): boolean {
+  // Same-origin submissions (Pages production/previews and the Worker).
+  if (requestUrl) {
+    try {
+      if (new URL(origin).origin === new URL(requestUrl).origin) return true;
+    } catch {
+      // Ignore malformed origins and fall through to the explicit allowlist.
+    }
+  }
   if (origin === 'https://veneth-studio.pages.dev') return true;
   // Cloudflare Pages preview / branch deployments for this project.
   if (/^https:\/\/[a-z0-9-]+\.veneth-studio\.pages\.dev$/.test(origin)) return true;
@@ -453,7 +461,7 @@ export async function onRequest(context: {
       source = refererHeader;
     }
   }
-  if (source && !allowedOrigin(source)) {
+  if (source && !allowedOrigin(source, request.url)) {
     return json({ error: 'Forbidden' }, 403);
   }
 

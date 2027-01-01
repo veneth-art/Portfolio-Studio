@@ -10,5 +10,6 @@
 # Browsers request /favicon.ico directly even when <link rel="icon"> is set.
 /favicon.ico /images/icon-192.png 302
 
-# Redirect www to non-www canonical host (301 permanent)
-https://www.veneth-studio.pages.dev/* https://veneth-studio.pages.dev/:splat 301
+# The www -> non-www 301 redirect is handled by functions/_middleware.ts (Pages)
+# and worker/index.ts (Worker). Workers Static Assets only allows relative
+# redirect rules here, so no absolute-host rule is listed.

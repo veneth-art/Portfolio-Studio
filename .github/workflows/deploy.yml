@@ -24,6 +24,20 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Check Cloudflare credentials
+        env:
+          CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          verify=$(curl -sS https://api.cloudflare.com/client/v4/user/tokens/verify -H "Authorization: Bearer $CF_API_TOKEN")
+          echo "token verify: $(echo "$verify" | jq -c '{success, status: .result.status, errors}')"
+          accounts=$(curl -sS "https://api.cloudflare.com/client/v4/accounts?per_page=50" -H "Authorization: Bearer $CF_API_TOKEN")
+          echo "accounts api success: $(echo "$accounts" | jq -r '.success')"
+          echo "configured account accessible: $(echo "$accounts" | jq -r --arg id "$CF_ACCOUNT_ID" '[.result[]?.id] | index($id) != null')"
+          echo "account count: $(echo "$accounts" | jq -r '.result | length')"
+          echo "workers service lookup: $(curl -sS -o /dev/null -w '%{http_code}' "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/workers/services/portfolio-studio" -H "Authorization: Bearer $CF_API_TOKEN")"
+
       - name: Deploy Worker
         uses: cloudflare/wrangler-action@v3
         with:

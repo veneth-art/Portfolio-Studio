@@ -30,61 +30,141 @@
         hdr.setAttribute('aria-expanded', 'false');
         if (body) body.style.maxHeight = '';
       } else {
+        // Read the height before mutating classes so layout is only computed once.
+        var height = body ? body.scrollHeight : 0;
         row.classList.add('open');
         hdr.setAttribute('aria-expanded', 'true');
         if (body) {
-          body.style.maxHeight = body.scrollHeight + 'px';
+          body.style.maxHeight = height + 'px';
         }
       }
     });
   });
 
   // ── googly eyes (two .ds-eyes instances: top + info) ──────────────────
+  // Lazy: listeners, blink timers and geometry only run while an eyes block
+  // is near the viewport on a fine-pointer device. Pointer moves are batched
+  // into one rAF and geometry is cached until scroll/resize invalidates it.
   function trackEyes(container) {
     if (!container || reduceMotion) return;
-    var eyes = container.querySelectorAll('.ds-eye');
+    if (window.matchMedia && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var eyes = Array.prototype.slice.call(container.querySelectorAll('.ds-eye'));
     if (!eyes.length) return;
+    var pupils = eyes.map(function (eye) { return eye.querySelector('.ds-pupil'); });
 
-    var blink = function (eye) {
-      eye.classList.add('is-blinking');
-      setTimeout(function () { eye.classList.remove('is-blinking'); }, 120);
-    };
-    var schedule = function (eye) {
+    var active = false;
+    var visible = !d.hidden;
+    var rect = null;
+    var centers = [];
+    var dirty = true;
+    var pointer = null;
+    var moveQueued = false;
+    var moveRaf = 0;
+    var blinkTimers = [];
+
+    function scheduleBlink(eye) {
       var t = setTimeout(function () {
-        blink(eye);
-        schedule(eye);
+        eye.classList.add('is-blinking');
+        var off = setTimeout(function () { eye.classList.remove('is-blinking'); }, 120);
+        blinkTimers.push(off);
+        scheduleBlink(eye);
       }, 4000 + Math.random() * 2500);
-      return t;
-    };
-    var timers = [];
-    eyes.forEach(function (eye) { timers.push(schedule(eye)); });
+      blinkTimers.push(t);
+    }
 
-    var move = function (e) {
-      var rect = container.getBoundingClientRect();
-      var cx = rect.left + rect.width / 2;
-      var cy = rect.top + rect.height / 2;
-      eyes.forEach(function (eye) {
+    function startBlink() {
+      if (blinkTimers.length || !active || !visible) return;
+      eyes.forEach(scheduleBlink);
+    }
+
+    function stopBlink() {
+      if (!blinkTimers.length) return;
+      blinkTimers.forEach(clearTimeout);
+      blinkTimers = [];
+      eyes.forEach(function (eye) { eye.classList.remove('is-blinking'); });
+    }
+
+    function measure() {
+      rect = container.getBoundingClientRect();
+      centers = eyes.map(function (eye) {
         var er = eye.getBoundingClientRect();
-        var ecx = er.left + er.width / 2;
-        var ecy = er.top + er.height / 2;
-        var angle = Math.atan2(e.clientY - ecy, e.clientX - ecx);
-        var dist = Math.min(er.width * 0.22, Math.hypot(e.clientX - ecx, e.clientY - ecy) / 12);
-        var pupil = eye.querySelector('.ds-pupil');
-        if (pupil) {
-          pupil.style.transform =
-            'translate(calc(-50% + ' + Math.cos(angle) * dist + 'px), calc(-50% + ' + Math.sin(angle) * dist + 'px))';
-        }
+        return { x: er.left + er.width / 2, y: er.top + er.height / 2, r: er.width };
       });
-    };
-    window.addEventListener('mousemove', move, { passive: true });
-    return function () {
-      window.removeEventListener('mousemove', move);
-      timers.forEach(function (t) { clearTimeout(t); });
-    };
+      dirty = false;
+    }
+
+    function apply() {
+      moveQueued = false;
+      if (!active || !pointer) return;
+      if (dirty || !rect) measure();
+      var px = pointer.x;
+      var py = pointer.y;
+      for (var i = 0; i < eyes.length; i += 1) {
+        var pupil = pupils[i];
+        if (!pupil) continue;
+        var c = centers[i];
+        var angle = Math.atan2(py - c.y, px - c.x);
+        var dist = Math.min(c.r * 0.22, Math.hypot(px - c.x, py - c.y) / 12);
+        pupil.style.transform =
+          'translate(calc(-50% + ' + Math.cos(angle) * dist + 'px), calc(-50% + ' + Math.sin(angle) * dist + 'px))';
+      }
+    }
+
+    function onMove(event) {
+      if (!active) return;
+      pointer = { x: event.clientX, y: event.clientY };
+      if (moveQueued) return;
+      moveQueued = true;
+      moveRaf = requestAnimationFrame(apply);
+    }
+
+    function invalidate() {
+      if (active) dirty = true;
+    }
+
+    function activate() {
+      if (active) return;
+      active = true;
+      dirty = true;
+      window.addEventListener('mousemove', onMove, { passive: true });
+      window.addEventListener('scroll', invalidate, { passive: true });
+      window.addEventListener('resize', invalidate, { passive: true });
+      startBlink();
+    }
+
+    function deactivate() {
+      if (!active) return;
+      active = false;
+      pointer = null;
+      moveQueued = false;
+      if (moveRaf) { cancelAnimationFrame(moveRaf); moveRaf = 0; }
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('scroll', invalidate);
+      window.removeEventListener('resize', invalidate);
+      stopBlink();
+    }
+
+    d.addEventListener('visibilitychange', function () {
+      visible = !d.hidden;
+      if (!visible) stopBlink();
+      else startBlink();
+    });
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i += 1) {
+          if (entries[i].isIntersecting) activate();
+          else deactivate();
+        }
+      }, { rootMargin: '120px 0px' });
+      io.observe(container);
+    } else {
+      activate();
+    }
   }
 
-  var stopTop = trackEyes(d.querySelector('.ds-eyes-top'));
-  var stopInfo = trackEyes(d.querySelector('.ds-contact-info > .ds-eyes'));
+  trackEyes(d.querySelector('.ds-eyes-top'));
+  trackEyes(d.querySelector('.ds-contact-info > .ds-eyes'));
 
   // ── home-contact-form → /api/contact ──────────────────────────────────
   var form = d.getElementById('home-contact-form');
@@ -153,14 +233,20 @@
   }
 
   // ── about profile card: 3D tilt, parallax, pointer light (ported engine) ─
+  // Reduced motion opts out entirely (the stylesheet defaults leave the card
+  // static). Geometry is read lazily inside the animation frame and cached
+  // until scroll, resize or ResizeObserver invalidates it; pointer events
+  // only store coordinates and wake the frame.
   (function profileCardTilt() {
     var root = d.querySelector('.about-sec .profile-card');
-    if (!root) return;
+    if (!root || reduceMotion) return;
 
-    var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var strength = 10;
     var depth = 8;
-    var size = { width: root.offsetWidth, height: root.offsetHeight };
+    var size = { width: 0, height: 0 };
+    var rect = null;
+    var rectDirty = true;
+    var enabled = false;
     var x = { p: 0, v: 0, target: 0 };
     var y = { p: 0, v: 0, target: 0 };
     var light = { p: 0, target: 0 };
@@ -169,11 +255,19 @@
     var slowUntil = 0;
     var touchId = null;
     var introStarted = false;
+    var pointer = null;
+    var hasPointer = false;
 
     function clamp(value, min, max) { return Math.min(max, Math.max(min, value)); }
 
+    function measure() {
+      rect = root.getBoundingClientRect();
+      size.width = root.offsetWidth;
+      size.height = root.offsetHeight;
+      rectDirty = false;
+    }
+
     function write() {
-      var angle = reduced ? 0 : strength;
       var tilt = Math.min(1, Math.sqrt(x.p * x.p + y.p * y.p));
       var style = root.style;
       style.setProperty('--pc-light-x', ((x.p + 1) * 0.5 * size.width).toFixed(1) + 'px');
@@ -182,10 +276,10 @@
       style.setProperty('--pc-pointer-y', ((y.p + 1) * 50).toFixed(2) + '%');
       style.setProperty('--pc-band-x', (50 + x.p * 15).toFixed(2) + '%');
       style.setProperty('--pc-band-y', (50 + y.p * 15).toFixed(2) + '%');
-      style.setProperty('--pc-rotate-x', (y.p * angle).toFixed(3) + 'deg');
-      style.setProperty('--pc-rotate-y', (-x.p * angle).toFixed(3) + 'deg');
-      style.setProperty('--pc-shift-x', (x.p * (reduced ? 0 : depth)).toFixed(2) + 'px');
-      style.setProperty('--pc-shift-y', (y.p * (reduced ? 0 : depth)).toFixed(2) + 'px');
+      style.setProperty('--pc-rotate-x', (y.p * strength).toFixed(3) + 'deg');
+      style.setProperty('--pc-rotate-y', (-x.p * strength).toFixed(3) + 'deg');
+      style.setProperty('--pc-shift-x', (x.p * depth).toFixed(2) + 'px');
+      style.setProperty('--pc-shift-y', (y.p * depth).toFixed(2) + 'px');
       style.setProperty('--pc-reach', tilt.toFixed(4));
       style.setProperty('--pc-tilt', (tilt * light.p).toFixed(4));
       style.setProperty('--pc-active', light.p.toFixed(4));
@@ -194,6 +288,11 @@
     function frame(now) {
       var dt = Math.min(0.05, (now - last) / 1000 || 0);
       last = now;
+      if (rectDirty || !rect) measure();
+      if (hasPointer && pointer && rect && rect.width && rect.height) {
+        x.target = clamp(((pointer.x - rect.left) / rect.width) * 2 - 1, -1, 1);
+        y.target = clamp(((pointer.y - rect.top) / rect.height) * 2 - 1, -1, 1);
+      }
       var slow = now < slowUntil;
       var stiffness = slow ? 24 : 120;
       var damping = slow ? 9 : 16;
@@ -233,38 +332,44 @@
       raf = requestAnimationFrame(frame);
     }
 
-    function aim(nx, ny, on) {
-      x.target = clamp(nx, -1, 1);
-      y.target = clamp(ny, -1, 1);
-      light.target = on === false ? 0 : 1;
+    function release() {
+      hasPointer = false;
+      pointer = null;
+      x.target = 0;
+      y.target = 0;
+      light.target = 0;
       slowUntil = 0;
       wake();
     }
 
-    function aimAt(event) {
-      var rect = root.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      aim(
-        ((event.clientX - rect.left) / rect.width) * 2 - 1,
-        ((event.clientY - rect.top) / rect.height) * 2 - 1
-      );
-    }
-
-    function release() { aim(0, 0, false); }
-
     function onEnter(event) {
-      if (event.pointerType === 'mouse') aimAt(event);
+      if (!enabled || event.pointerType !== 'mouse') return;
+      pointer = { x: event.clientX, y: event.clientY };
+      hasPointer = true;
+      light.target = 1;
+      slowUntil = 0;
+      wake();
     }
     function onMove(event) {
-      if (event.pointerType === 'mouse' || event.pointerId === touchId) aimAt(event);
+      if (!enabled) return;
+      if (event.pointerType !== 'mouse' && event.pointerId !== touchId) return;
+      pointer = { x: event.clientX, y: event.clientY };
+      hasPointer = true;
+      light.target = 1;
+      slowUntil = 0;
+      wake();
     }
     function onLeave(event) {
       if (event.pointerType === 'mouse') release();
     }
     function onDown(event) {
-      if (event.pointerType === 'mouse') return;
+      if (!enabled || event.pointerType === 'mouse') return;
       touchId = event.pointerId;
-      aimAt(event);
+      pointer = { x: event.clientX, y: event.clientY };
+      hasPointer = true;
+      light.target = 1;
+      slowUntil = 0;
+      wake();
     }
     function onUp(event) {
       if (event.pointerId !== touchId) return;
@@ -279,49 +384,79 @@
     root.addEventListener('pointerup', onUp);
     root.addEventListener('pointercancel', onUp);
 
-    function measure() {
-      size.width = root.offsetWidth;
-      size.height = root.offsetHeight;
-      write();
+    function invalidate() {
+      if (enabled) rectDirty = true;
     }
+    window.addEventListener('scroll', invalidate, { passive: true });
+    window.addEventListener('resize', invalidate, { passive: true });
     if ('ResizeObserver' in window) {
-      new ResizeObserver(measure).observe(root);
-    } else {
-      window.addEventListener('resize', measure, { passive: true });
+      new ResizeObserver(invalidate).observe(root);
     }
 
     function startIntro() {
       if (introStarted) return;
       introStarted = true;
-      if (reduced) { write(); return; }
       x.p = 0.62;
       y.p = -0.55;
       light.p = 1;
       slowUntil = performance.now() + 1400;
-      write();
+      rectDirty = true;
       wake();
     }
 
-    write();
-    if (reduced || !('IntersectionObserver' in window)) {
+    d.addEventListener('visibilitychange', function () {
+      if (d.hidden) {
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        hasPointer = false;
+        pointer = null;
+        touchId = null;
+        x.p = x.v = x.target = 0;
+        y.p = y.v = y.target = 0;
+        light.p = light.target = 0;
+        if (size.width) write();
+      } else if (enabled) {
+        rectDirty = true;
+      }
+    });
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            enabled = true;
+            rectDirty = true;
+            startIntro();
+          } else {
+            enabled = false;
+            hasPointer = false;
+            pointer = null;
+            touchId = null;
+            x.target = 0;
+            y.target = 0;
+            light.target = 0;
+            if (!raf) {
+              x.p = x.v = 0;
+              y.p = y.v = 0;
+              light.p = 0;
+              if (size.width) write();
+            }
+          }
+        });
+      }, { threshold: 0.25 });
+      io.observe(root);
+    } else {
+      enabled = true;
       startIntro();
-      return;
     }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          startIntro();
-          io.disconnect();
-        }
-      });
-    }, { threshold: 0.25 });
-    io.observe(root);
   })();
 
   // ── projects scroll stack: sticky deck, scale/tilt/rotate, blur + dim ──
   // Port of src/components/ScrollStack.tsx using the project card settings
   // from src/App.tsx. The current static markup stays as-is; this upgrades
   // #project-stack into the same structure the React component renders.
+  // DOM wiring happens once with no layout reads; geometry is measured only
+  // while the stack is near the viewport (IntersectionObserver) and on
+  // resize/ResizeObserver, then reused by the rAF scroll update.
   (function projectScrollStack() {
     var stack = d.getElementById('project-stack');
     if (!stack || reduceMotion) return;
@@ -374,6 +509,7 @@
     var end = d.createElement('div');
     end.className = 'scroll-stack__end';
     end.setAttribute('aria-hidden', 'true');
+    end.style.height = settings.holdDistance + 'px';
     inner.appendChild(end);
 
     function resolveOffset(value, size) {
@@ -385,9 +521,12 @@
 
     var cache = new Map();
     var frame = 0;
+    var active = false;
+    var needsMeasure = true;
     var entries = [];
-    var measured = '';
+    var heights = [];
     var points = [];
+    var observer = null;
 
     function write(key, value, apply) {
       if (cache.get(key) === value) return false;
@@ -399,40 +538,43 @@
     // Sticky offsets leak into getBoundingClientRect, so flow positions are
     // sampled once per layout with stickiness lifted for that same frame.
     function measure(stackTop, offset) {
-      var saved = slots.map(function (slot) { return [slot.style.position, slot.style.top]; });
-      slots.forEach(function (slot) { slot.style.position = 'static'; });
+      var saved = [];
+      for (var i = 0; i < slots.length; i += 1) {
+        saved.push(slots[i].style.position);
+        slots[i].style.position = 'static';
+      }
       var scroll = window.scrollY;
-      entries = slots.map(function (slot, i) {
-        var top = slot.getBoundingClientRect().top + scroll;
-        return top - stackTop - i * offset;
-      });
-      saved.forEach(function (state, i) {
-        slots[i].style.position = state[0];
-        slots[i].style.top = state[1];
-      });
-      measured = slots.map(function (slot) { return slot.offsetHeight; }).join('|');
+      var tops = [];
+      var nextHeights = [];
+      for (var j = 0; j < slots.length; j += 1) {
+        var r = slots[j].getBoundingClientRect();
+        tops.push(r.top + scroll);
+        nextHeights.push(r.height);
+      }
+      for (var k = 0; k < slots.length; k += 1) {
+        slots[k].style.position = saved[k];
+      }
+      entries = tops.map(function (top, index) { return top - stackTop - index * offset; });
+      heights = nextHeights;
+      points = entries.slice();
+      needsMeasure = false;
     }
 
     function update() {
       frame = 0;
+      if (!active) return;
       var viewHeight = window.innerHeight;
       var stackTop = resolveOffset(settings.stackPosition, viewHeight);
       var offset = settings.itemStackDistance;
-      var heights = slots.map(function (slot) { return slot.offsetHeight; });
-      var moved = write('endHeight', settings.holdDistance, function (value) {
-        end.style.height = value + 'px';
-      });
+      if (needsMeasure || !heights.length) measure(stackTop, offset);
 
-      slots.forEach(function (slot, i) {
-        var pin = Math.round(stackTop + i * offset) + 'px';
-        write('pinTop' + i, pin, function (value) { slot.style.top = value; });
-        slot.style.position = 'sticky';
-      });
+      for (var p = 0; p < slots.length; p += 1) {
+        var slotEl = slots[p];
+        var pin = Math.round(stackTop + p * offset) + 'px';
+        write('pinTop' + p, pin, function (value) { slotEl.style.top = value; });
+      }
 
       var scrollY = window.scrollY;
-      var signature = heights.join('|');
-      if (signature !== measured) measure(stackTop, offset);
-      points = entries.slice();
 
       // A card is "front" once its flow top reaches its sticky pin. Later cards
       // slide over it, so only cards below the front card get blurred/dimmed.
@@ -443,18 +585,16 @@
 
       // Blur/dim ramps up while the next card slides over the current one, so
       // the card on top always stays crisp.
-      var depths = points.map(function (_, index) {
-        if (index >= frontIndex) return 0;
-        var coveredAt = points[index + 1];
-        var span = Math.max(1, heights[index] * 0.72);
-        return Math.max(0, Math.min(1, (scrollY - coveredAt) / span));
-      });
-
       var dimStep = Math.min(Math.max(settings.dimAmount, 0), 1);
       slots.forEach(function (slot, index) {
         var card = slot.firstElementChild;
         if (!card) return;
-        var depth = depths[index];
+        var depth = 0;
+        if (index < frontIndex) {
+          var coveredAt = points[index + 1];
+          var span = Math.max(1, heights[index] * 0.72);
+          depth = Math.max(0, Math.min(1, (scrollY - coveredAt) / span));
+        }
         var lean = Math.min(depth, 1);
         var scale = Math.max(Math.min(settings.baseScale, 1), 1 - depth * settings.itemScale);
         var tilt = -lean * settings.tiltAmount;
@@ -471,21 +611,52 @@
           card.style.setProperty('--scroll-stack-dim', value);
         });
       });
-
-      if (moved) schedule();
     }
 
     function schedule() {
-      if (!frame) frame = requestAnimationFrame(update);
+      if (!active || frame) return;
+      frame = requestAnimationFrame(update);
     }
 
-    if ('ResizeObserver' in window) {
-      var observer = new ResizeObserver(schedule);
-      observer.observe(stack);
-      observer.observe(inner);
+    function onLayoutChange() {
+      if (!active) return;
+      needsMeasure = true;
+      schedule();
     }
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule, { passive: true });
-    update();
+
+    function activate() {
+      if (active) return;
+      active = true;
+      needsMeasure = true;
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', onLayoutChange, { passive: true });
+      if ('ResizeObserver' in window) {
+        if (!observer) observer = new ResizeObserver(onLayoutChange);
+        observer.observe(inner);
+        slots.forEach(function (slot) { observer.observe(slot); });
+      }
+      schedule();
+    }
+
+    function deactivate() {
+      if (!active) return;
+      active = false;
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', onLayoutChange);
+      if (observer) observer.disconnect();
+      if (frame) { cancelAnimationFrame(frame); frame = 0; }
+    }
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i += 1) {
+          if (entries[i].isIntersecting) activate();
+          else deactivate();
+        }
+      }, { rootMargin: '600px 0px' });
+      io.observe(stack);
+    } else {
+      activate();
+    }
   })();
 })();

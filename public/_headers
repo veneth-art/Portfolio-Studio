@@ -7,47 +7,47 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'inline-speculation-rules'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
   # If Cloudflare Turnstile is enabled later, add https://challenges.cloudflare.com
   # to script-src and frame-src, and add frame-src 'self' https://challenges.cloudflare.com.
 
 # ---------------------------------------------------------------------------
 # Cache policy
-# Media filenames are not content-hashed, so use a short TTL instead of
+# Media filenames are not content-hashed, so use a 30-day TTL instead of
 # `immutable` (a replaced image must not stay pinned for a year).
 # ---------------------------------------------------------------------------
 /*.webp
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=2592000
 
 /*.png
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=2592000
 
 /*.jpg
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=2592000
 
 /*.jpeg
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=2592000
 
 /*.gif
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=2592000
 
 /*.svg
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=2592000
 
 /*.ico
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=2592000
 
 /*.woff2
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=2592000
 
 /*.woff
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=2592000
 
 /*.ttf
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=2592000
 
 /*.otf
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=2592000
 
 /*.js
   Cache-Control: public, max-age=0, must-revalidate

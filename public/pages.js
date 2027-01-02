@@ -3,11 +3,37 @@
   var d = document;
   d.documentElement.classList.add('js');
 
-  // Sticky nav background
+  // Sticky nav background. A 25px sentinel at the top of the page toggles
+  // .stuck via IntersectionObserver, which avoids reading scrollY (and the
+  // forced layout that comes with it) on load and on every scroll frame.
   var nav = d.getElementById('nav');
-  function onScroll() { if (nav) nav.classList.toggle('stuck', window.scrollY > 24); }
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
+  if (nav) {
+    if ('IntersectionObserver' in window) {
+      var sentinel = d.createElement('div');
+      sentinel.setAttribute('aria-hidden', 'true');
+      sentinel.style.cssText =
+        'position:absolute;top:0;left:0;width:1px;height:25px;pointer-events:none;';
+      d.body.appendChild(sentinel);
+      new IntersectionObserver(function (entries) {
+        nav.classList.toggle('stuck', !entries[0].isIntersecting);
+      }).observe(sentinel);
+    } else {
+      var navQueued = false;
+      function syncNav() {
+        var y = window.scrollY;
+        nav.classList.toggle('stuck', y > 24);
+      }
+      window.addEventListener('scroll', function () {
+        if (navQueued) return;
+        navQueued = true;
+        requestAnimationFrame(function () {
+          navQueued = false;
+          syncNav();
+        });
+      }, { passive: true });
+      syncNav();
+    }
+  }
 
   // Mobile menu
   var burger = d.getElementById('burger');
